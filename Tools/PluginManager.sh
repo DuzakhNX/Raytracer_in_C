@@ -2,7 +2,8 @@
 
 plugin_dirs_arr=$(find . -type d -name '*.plugin')
 
-#for i in $PLUGIN_DIRS_STR; do echo $i; done
+hdl=$(find . -type f -name 'HeaderDirList.sh')
+header_dirs=$($hdl .)
 
 plugins_dir="./plugins"
 plugins_path=()
@@ -33,5 +34,5 @@ done
 for i in ${!plugins_path[@]}; do
     echo $i
     mkdir -p ${plugins_path[i]%/*}
-    g++ -fPIC -shared $(find ${plugin_dirs_arr[i]} -type f -name '*.cpp') -o ${plugins_path[i]}'.so'
+    g++ $header_dirs -fPIC -shared $(find ${plugin_dirs_arr[i]} -type f -name '*.cpp') -o ${plugins_path[i]}'.so'
 done
