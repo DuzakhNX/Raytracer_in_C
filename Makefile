@@ -5,7 +5,7 @@
 ## Makefile
 ##
 
-HEADERS	=	$(shell ./Tools/HeaderDirList.sh)
+HEADERS	=	$(shell ./Tools/HeaderDirList.sh .)
 
 ALL_CPP	=	$(shell find . -type f -name '*.cpp')
 
