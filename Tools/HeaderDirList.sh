@@ -1,6 +1,6 @@
 #!/bin/bash
 
-header_files=$(find . -type f -name '*.hpp' -exec dirname '{}' \; | sort | uniq)
+header_files=$(find $1 -type f -name '*.hpp' -exec dirname '{}' \; | sort | uniq)
 
 header_dirs=()
 hi=0
