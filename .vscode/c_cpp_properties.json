@@ -1,0 +1,22 @@
+{
+    "configurations": [
+        {
+            "name": "Linux",
+            "includePath": [
+                "${workspaceFolder}/*",
+                "${workspaceFolder}/Raytracer/Engine.plugin/DlLoader",
+                "${workspaceFolder}/Raytracer/SceneObject/SceneObjectFactory.plugin",
+                "${workspaceFolder}/Raytracer/Engine.plugin",
+                "${workspaceFolder}/Raytracer/Parser/libconfigxx.plugin",
+                "${workspaceFolder}/Raytracer/SceneObject/SceneObjectFactory",
+                "${workspaceFolder}/Raytracer/Parser"
+            ],
+            "defines": [],
+            "compilerPath": "/usr/bin/gcc",
+            "cStandard": "c17",
+            "cppStandard": "c++20",
+            "intelliSenseMode": "linux-gcc-x64"
+        }
+    ],
+    "version": 4
+}

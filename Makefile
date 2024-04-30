@@ -9,8 +9,10 @@ HEADERS	=	$(shell ./Tools/HeaderDirList.sh .)
 
 ALL_CPP	=	$(shell find . -type f -name '*.cpp')
 
+PROG_NAME	=	raytracer
+
 all:
-	echo $(HEADERS)
+	g++ $(HEADERS) $(ALL_CPP) -o $(PROG_NAME)
 
 clean:
 	find Raytracer/ -type f -name '*~'
