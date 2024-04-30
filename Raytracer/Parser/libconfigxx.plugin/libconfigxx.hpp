@@ -8,14 +8,16 @@
 #ifndef LIB_CONFIGXX_H
 #define LIB_CONFIGXX_H
 #include <IParser.hpp>
+#include <iostream>
 
-namespace Raytracer
+namespace Parser
 {
 class libconfigxx : public Parser::IParser {
     private:
     public:
         libconfigxx();
         ~libconfigxx();
+
 };
 }
 

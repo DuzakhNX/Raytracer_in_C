@@ -30,14 +30,13 @@ plugin_src=()
 for i in ${plugin_dirs_arr[@]}; do
     echo "  ${i##*/}"
     plugin_src+=($i)
-done;
+done
 
 #Load list of recently modified plugins
 modified_plugins_dirs=()
-echo
 declare last_pmt
 declare tmp_plugin
-echo "Last Build date: $(stat -c %y $plugins_dir)"
+printf "\nLast Build date: $(stat -c %y $plugins_dir)"
 declare upfile_cnt
 
 for plugin in ${plugin_dirs_arr[@]}; do
@@ -66,7 +65,7 @@ echo "Updated Plugins:"
 for i in ${modified_plugins_dirs[@]}; do
     echo "  ${i##*/}"
 done
-echo "--[$nbr_of_updates] plugins modified--"
+printf "\n--[$nbr_of_updates] plugins modified--\n"
 #END
 plugins_path=()
 path=""
@@ -91,6 +90,7 @@ for i in ${!plugins_path[@]}; do
     echo "\$[$(($i + 1))] Plugin:"
     echo "\$[$(($i + 1))] ${plugins_path[i]##*/}"
     mkdir -p ${plugins_path[i]}
+    echo -p ${modified_plugins_dirs[i]}
     g++ $header_dirs -fPIC -shared $(find ${modified_plugins_dirs[i]} -type f -name '*.cpp') -o ${plugins_path[i]}/$plugin_name'.so' && build_nbr=$((build_nbr + 1))
     gpp_rt=$?
     if [ $gpp_rt -eq 0 ]; then
@@ -103,6 +103,6 @@ for i in ${!plugins_path[@]}; do
     echo
 done
 
-echo "--[$build_nbr] plugins built--"
+echo "--[$build_nbr] plugins compiled--"
 
 exit 0

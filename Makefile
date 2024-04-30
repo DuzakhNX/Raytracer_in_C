@@ -5,22 +5,26 @@
 ## Makefile
 ##
 
+PLUGIN_DIR	=	plugins
+
 HEADERS	=	$(shell ./Tools/HeaderDirList.sh .)
 
-ALL_CPP	=	$(shell find . -type f -name '*.cpp')
+ENGINE_DIR	=	$(shell find . -type d -name 'Engine.plugin')
+
+ALL_CPP	=	$(shell find $(ENGINE_DIR) ./Raytracer/main.cpp -type f -name '*.cpp')
 
 PROG_NAME	=	raytracer
 
 all:
+	./Tools/PluginManager.sh $(PLUGIN_DIR)
 	g++ $(HEADERS) $(ALL_CPP) -o $(PROG_NAME)
 
 clean:
-	find Raytracer/ -type f -name '*~'
-	find Raytracer/ -type f -name '*#'
-	find Raytracer/ -type f -name '*#'
+	find Raytracer/ -type f -name '*~' -delete
+	find Raytracer/ -type f -name '*#' -delete
 
 fclean: clean
-	rm $(BIN_NAME)
+	rm $(PROG_NAME)
 
 re: fclean all
 

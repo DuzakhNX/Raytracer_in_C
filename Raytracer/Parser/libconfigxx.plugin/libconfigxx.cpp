@@ -7,10 +7,11 @@
 
 #include <libconfigxx.hpp>
 
-Raytracer::libconfigxx::libconfigxx()
+Parser::libconfigxx::libconfigxx()
 {
+    std::cout << "Parser libconfigxx is running" << std::endl;
 }
 
-Raytracer::libconfigxx::~libconfigxx()
+Parser::libconfigxx::~libconfigxx()
 {
 }

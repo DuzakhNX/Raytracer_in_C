@@ -16,7 +16,8 @@ int main(int ac, char **av)
     } else if (false/*invalid_arg(ac, av)*/) {
         return 84;
     } else {
-        Raytracer::Engine(av[1]).run();
+        Raytracer::Engine engine(av[1]);
+        engine.run();
         return 0;
     }
 }

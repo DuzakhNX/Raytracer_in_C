@@ -11,6 +11,7 @@
 #include <map>
 #include <dlfcn.h>
 #include <stdexcept>
+#include <dirent.h>
 
 namespace Raytracer
 {
@@ -25,8 +26,9 @@ class DlLoader {
         DlLoader();
         DlLoader(char *_dirpath, Raytracer::DlLoader_Enum _mode);
         ~DlLoader();
-        void loadPlugin(char *_path);
-        void loadPlugins(char *_dirpath, Raytracer::DlLoader_Enum _mode);
+        std::map<std::string, void *> getPlugins();
+        void loadPlugin(std::string _path);
+        void loadPlugins(std::string _dirpath, Raytracer::DlLoader_Enum _mode);
         void *getPluginSym(std::string plugin_name, std::string sym_name);
 
     protected:
