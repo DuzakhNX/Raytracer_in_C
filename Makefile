@@ -15,6 +15,10 @@ ALL_CPP	=	$(shell find $(ENGINE_DIR) ./Raytracer/main.cpp -type f -name '*.cpp')
 
 PROG_NAME	=	raytracer
 
+LINKER	=	-lconfig++ 
+
+LINKER	+=	-lsfml-graphics -lsfml-window -lsfml-system
+
 all:
 	./Tools/PluginManager.sh $(PLUGIN_DIR)
 	g++ $(HEADERS) $(ALL_CPP) -o $(PROG_NAME)
@@ -24,7 +28,7 @@ clean:
 	find Raytracer/ -type f -name '*#' -delete
 
 fclean: clean
-	rm $(PROG_NAME)
+	rm -f $(PROG_NAME)
 
 re: fclean all
 

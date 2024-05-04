@@ -28,16 +28,15 @@ Parser::IParser *Raytracer::Engine::loadParser(std::string _plugin_name)
 Raytracer::Engine::Engine(char *_configfile_path)
 {
     running = true;
-    printf("yow\n");
     _initial_config_file = strdup(_configfile_path);
     m_plugins.loadPlugins("./plugins", Raytracer::Dl_e::DL_RECURSIV);
-    m_fileParser = std::make_shared<Parser::IParser>(*loadParser("libconfigxx"));
+    m_fileParser = std::make_shared<Parser::IParser*>(loadParser("libconfigxx"));
 }
 
 void Raytracer::Engine::run()
 {
     if (_initial_config_file) {
-        printf("Initial file used\n");
+        (*m_fileParser.get())->parseFile(_initial_config_file);
     }
     while (running) {
         std::cout << "Running Engine" << std::endl;

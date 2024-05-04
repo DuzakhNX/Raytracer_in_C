@@ -36,7 +36,7 @@ done
 modified_plugins_dirs=()
 declare last_pmt
 declare tmp_plugin
-printf "\nLast Build date: $(stat -c %y $plugins_dir)"
+printf "\nLast Build date: $(stat -c %y $plugins_dir)\n"
 declare upfile_cnt
 
 for plugin in ${plugin_dirs_arr[@]}; do

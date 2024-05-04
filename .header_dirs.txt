@@ -1,0 +1,17 @@
+-IRaytracer/Engine.plugin
+-IRaytracer/Engine.plugin/DlLoader
+-IRaytracer/Parser
+-IRaytracer/Parser/libconfigxx.plugin
+-IRaytracer/SceneObject/Camera/BetaCamera.plugin
+-IRaytracer/SceneObject/Camera/CameraFactory.plugin
+-IRaytracer/SceneObject/Camera/DefCamera.plugin
+-IRaytracer/SceneObject/Light/AmbientLight.plugin
+-IRaytracer/SceneObject/Light/DirectionalLight.plugin
+-IRaytracer/SceneObject/Light/LightFactory.plugin
+-IRaytracer/SceneObject/Primitive/ConePrimitive.plugin
+-IRaytracer/SceneObject/Primitive/PlanPrimitive.plugin
+-IRaytracer/SceneObject/Primitive/PrimitiveFactory.plugin
+-IRaytracer/SceneObject/SceneObjectFactory
+-IRaytracer/Transformation/RotationTransformation.plugin
+-IRaytracer/Transformation/ScaleTransformation.plugin
+-IRaytracer/Transformation/TranslationTransformation.plugin

@@ -39,7 +39,7 @@ void Raytracer::DlLoader::loadPlugin(std::string _path)
     }
     plugin_name = plugin_name.substr(plugin_name.find_last_of('/') + 1);
     plugin_name = plugin_name.substr(0, plugin_name.find(".so"));
-    std::cout << "Loading plugin '" << plugin_name << "'" << std::endl;
+    std::cout << " Loading plugin [" << handles.size() + 1 << "] '" << plugin_name << "'" << std::endl;
     handles.insert(std::pair<std::string, void *>(plugin_name, handle));
 }
 

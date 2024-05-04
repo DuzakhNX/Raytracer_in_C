@@ -27,10 +27,9 @@ class Engine {
 
     protected:
         Raytracer::DlLoader m_plugins;
-        // IParser Dependencies;
-        std::shared_ptr<Parser::IParserFactory> parserFactory;
-        std::shared_ptr<Parser::IParser> m_fileParser;
-        //
+        // IParser Dependencies
+        std::shared_ptr<Parser::IParser*> m_fileParser;
+        // ISceneObject Dependencies
         std::map<std::string, Raytracer::ISceneObject*> m_hierarchy;
     private:
         char *_initial_config_file;

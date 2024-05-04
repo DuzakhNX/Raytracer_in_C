@@ -9,6 +9,9 @@
 #define LIB_CONFIGXX_H
 #include <IParser.hpp>
 #include <iostream>
+#include <map>
+#include <ISceneObjectFactory.hpp>
+#include <ISceneObject.hpp>
 
 namespace Parser
 {
@@ -17,6 +20,7 @@ class libconfigxx : public Parser::IParser {
     public:
         libconfigxx();
         ~libconfigxx();
+        std::map<std::string, Raytracer::ISceneObject*> parseFile(std::string _path) override;
 
 };
 }
