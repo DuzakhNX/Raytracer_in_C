@@ -7,21 +7,29 @@
 
 #ifndef LIB_CONFIGXX_H
 #define LIB_CONFIGXX_H
-#include <IParser.hpp>
 #include <iostream>
 #include <map>
+#include <DlLoader.hpp>
+#include <IParser.hpp>
 #include <ISceneObjectFactory.hpp>
 #include <ISceneObject.hpp>
+#include <libconfig.h++>
 
 namespace Parser
 {
 class libconfigxx : public Parser::IParser {
-    private:
     public:
         libconfigxx();
         ~libconfigxx();
-        std::map<std::string, Raytracer::ISceneObject*> parseFile(std::string _path) override;
+        std::map<std::string, Raytracer::ISceneObject*> parseFile(
+            std::string _path, Raytracer::IDlLoader *plugins) override;
+        void parseConfig(const libconfig::Setting& parent, int _n);
 
+        std::string settingpath;
+    private:
+        libconfig::Config cfg;
+        std::map<std::string, Raytracer::ISceneObject*> sceneObjects;
+        Raytracer::IDlLoader *m_plugins;
 };
 }
 

@@ -12,16 +12,11 @@
 #include <dlfcn.h>
 #include <stdexcept>
 #include <dirent.h>
+#include <IDlLoader.hpp>
 
 namespace Raytracer
 {
-
-typedef enum DlLoader_Enum {
-    DL_DIRONLY,
-    DL_RECURSIV
-}Dl_e;
-
-class DlLoader {
+class DlLoader : public IDlLoader {
     public:
         DlLoader();
         DlLoader(char *_dirpath, Raytracer::DlLoader_Enum _mode);

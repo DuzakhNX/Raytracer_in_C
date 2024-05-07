@@ -65,7 +65,7 @@ echo "Updated Plugins:"
 for i in ${modified_plugins_dirs[@]}; do
     echo "  ${i##*/}"
 done
-printf "\n--[$nbr_of_updates] plugins modified--\n"
+printf "\n--[$nbr_of_updates] plugins modified--\n\n"
 #END
 plugins_path=()
 path=""
@@ -83,6 +83,8 @@ plugin_name=""
 build_nbr=0
 gpp_status=""
 gpp_rt=0
+declare src_files
+linkers="-lconfig++ -lsfml-graphics -lsfml-window -lsfml-system"
 
 for i in ${!plugins_path[@]}; do
     plugin_name=${plugins_path[i]##*/}
@@ -90,8 +92,9 @@ for i in ${!plugins_path[@]}; do
     echo "\$[$(($i + 1))] Plugin:"
     echo "\$[$(($i + 1))] ${plugins_path[i]##*/}"
     mkdir -p ${plugins_path[i]}
-    echo -p ${modified_plugins_dirs[i]}
-    g++ $header_dirs -fPIC -shared $(find ${modified_plugins_dirs[i]} -type f -name '*.cpp') -o ${plugins_path[i]}/$plugin_name'.so' && build_nbr=$((build_nbr + 1))
+    echo "\$[$(($i + 1))] ${modified_plugins_dirs[i]}"
+    src_files=$(find ${modified_plugins_dirs[i]} -type f -name '*.cpp')
+    g++ $header_dirs -fPIC -shared $src_files -o ${plugins_path[i]}/$plugin_name'.so' $linkers && build_nbr=$((build_nbr + 1))
     gpp_rt=$?
     if [ $gpp_rt -eq 0 ]; then
         gpp_status="SUCCESS"
@@ -99,10 +102,9 @@ for i in ${!plugins_path[@]}; do
         gpp_status="FAILURE"
         touch ${modified_plugins_dirs[i]}*
     fi
-    echo "\$[$(($i + 1))] $gpp_status"
-    echo
+    printf "\$[$(($i + 1))] $gpp_status\n\n"
 done
 
-echo "--[$build_nbr] plugins compiled--"
+printf "\n--[$build_nbr] plugins compiled--\n"
 
 exit 0

@@ -11,13 +11,14 @@ Parser::libconfigxxFactory::libconfigxxFactory()
 {
 }
 
-Parser::libconfigxxFactory::~libconfigxxFactory()
-{
-}
 
 Parser::IParser *Parser::libconfigxxFactory::create()
 {
     return new Parser::libconfigxx;
+}
+
+Parser::libconfigxxFactory::~libconfigxxFactory()
+{
 }
 
 extern "C" Parser::IParserFactory *get_ParserFactory()

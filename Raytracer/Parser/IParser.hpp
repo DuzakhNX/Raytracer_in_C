@@ -9,6 +9,7 @@
 #define I_PARSER_H
 #include <iostream>
 #include <map>
+#include <DlLoader.hpp>
 #include <ISceneObject.hpp>
 
 namespace Parser
@@ -16,7 +17,8 @@ namespace Parser
 class IParser {
     public:
         virtual ~IParser() {};
-        virtual std::map<std::string, Raytracer::ISceneObject*> parseFile(std::string _path) = 0;
+        virtual std::map<std::string, Raytracer::ISceneObject*> parseFile(
+            std::string _path, Raytracer::IDlLoader *plugins) = 0;
 
     protected:
     private:

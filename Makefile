@@ -11,7 +11,9 @@ HEADERS	=	$(shell ./Tools/HeaderDirList.sh .)
 
 ENGINE_DIR	=	$(shell find . -type d -name 'Engine.plugin')
 
-ALL_CPP	=	$(shell find $(ENGINE_DIR) ./Raytracer/main.cpp -type f -name '*.cpp')
+ENGINE_DIR	+=	./Raytracer/main.cpp
+
+ALL_CPP	=	$(shell find $(ENGINE_DIR) -type f -name '*.cpp')
 
 PROG_NAME	=	raytracer
 
@@ -21,7 +23,7 @@ LINKER	+=	-lsfml-graphics -lsfml-window -lsfml-system
 
 all:
 	./Tools/PluginManager.sh $(PLUGIN_DIR)
-	g++ $(HEADERS) $(ALL_CPP) -o $(PROG_NAME)
+	g++ $(HEADERS) $(LINKER) $(ALL_CPP) -o $(PROG_NAME)
 
 clean:
 	find Raytracer/ -type f -name '*~' -delete
