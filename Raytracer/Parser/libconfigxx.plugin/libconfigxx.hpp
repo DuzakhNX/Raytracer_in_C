@@ -14,6 +14,7 @@
 #include <ISceneObjectFactory.hpp>
 #include <ISceneObject.hpp>
 #include <libconfig.h++>
+#include <Point3d.hpp>
 
 namespace Parser
 {

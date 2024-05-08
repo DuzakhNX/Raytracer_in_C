@@ -1,5 +1,6 @@
 -IRaytracer/Engine.plugin
 -IRaytracer/Engine.plugin/DlLoader
+-IRaytracer/Math.plugin
 -IRaytracer/Parser
 -IRaytracer/Parser/libconfigxx.plugin
 -IRaytracer/SceneObject/Camera/BetaCamera.plugin

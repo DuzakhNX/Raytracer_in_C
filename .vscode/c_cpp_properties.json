@@ -9,7 +9,9 @@
                 "${workspaceFolder}/Raytracer/Engine.plugin",
                 "${workspaceFolder}/Raytracer/Parser/libconfigxx.plugin",
                 "${workspaceFolder}/Raytracer/SceneObject/SceneObjectFactory",
-                "${workspaceFolder}/Raytracer/Parser"
+                "${workspaceFolder}/Raytracer/Parser",
+                "${workspaceFolder}/Raytracer/Math.plugin",
+                "${workspaceFolder}/Raytracer/SceneObject/Camera/Ray"
             ],
             "defines": [],
             "compilerPath": "/usr/bin/gcc",

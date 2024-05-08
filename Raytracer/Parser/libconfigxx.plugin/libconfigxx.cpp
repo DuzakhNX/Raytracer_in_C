@@ -21,12 +21,11 @@ void Parser::libconfigxx::parseConfig(const libconfig::Setting& parent, int _n)
     len = parent.getLength();
     plugins = m_plugins->getPlugins();
     for (int i = 0; i < len; i++) {
-        std::cout << ident << parent[i].getName() << std::endl;
         std::cout << ident << "$> " << parent[i].getPath() << std::endl;
         if (plugins.find(parent[i].getName()) != plugins.end()) {
-            std::cout << "  found create" << parent[i].getPath() << std::endl;
+            std::cout << ident << "found create " << parent[i].getPath() << std::endl;
         } else {
-            std::cout << "  not found recursion" << std::endl;
+            std::cout << ident << "not found recursion" << std::endl;
             parseConfig(parent[i], _n + 1);
         }
     }

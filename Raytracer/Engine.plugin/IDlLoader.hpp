@@ -15,7 +15,6 @@
 
 namespace Raytracer
 {
-
 typedef enum DlLoader_Enum {
     DL_DIRONLY,
     DL_RECURSIV
@@ -28,7 +27,6 @@ class IDlLoader {
         virtual void loadPlugin(std::string _path) = 0;
         virtual void loadPlugins(std::string _dirpath, Raytracer::DlLoader_Enum _mode) = 0;
         virtual void *getPluginSym(std::string plugin_name, std::string sym_name) = 0;
-
     protected:
     private:
 };

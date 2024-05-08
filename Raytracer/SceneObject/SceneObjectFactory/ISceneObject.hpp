@@ -7,15 +7,15 @@
 
 #ifndef I_SCENE_OBJECT_H
 #define I_SCENE_OBJECT_H
-#include <SFML/System.hpp>
+#include <Point3d.hpp>
 
 namespace Raytracer
 {
 class Transform {
     public:
-        sf::Vector3<double> position;
-        sf::Vector3<double> rotation;
-        sf::Vector3<double> scale;
+        Math::Point3d position;
+        Math::Point3d rotation;
+        Math::Point3d scale;
     protected:
     private:
 };
