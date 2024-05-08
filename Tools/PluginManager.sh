@@ -1,6 +1,10 @@
 #!/bin/bash
 
 # Retrieve Plugins dirs
+if [ -z $1 ]; then
+    echo "Destination Directory name missing"
+    exit 1
+fi
 find_not=./$1/
 find_not+="*"
 plugin_dirs_arr=$(find . -type d -name '*.plugin' -not -path "$find_not")
