@@ -25,6 +25,8 @@ class libconfigxx : public Parser::IParser {
         std::map<std::string, Raytracer::ISceneObject*> parseFile(
             std::string _path, Raytracer::IDlLoader *plugins) override;
         void parseConfig(const libconfig::Setting& parent, int _n);
+        void addSceneObject(const libconfig::Setting& parent);
+        std::string getPluginName() override;
 
         std::string settingpath;
     private:

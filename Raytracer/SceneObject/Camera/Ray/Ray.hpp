@@ -20,29 +20,32 @@ class Ray {
         ~Ray();
         Math::Point3d origin;
         Math::Point3d direction;
+        Math::Point3d screenPos;
         std::vector<Photon> photon;
         sf::Color color;
         std::vector<Pixel*> pixel;
         int max_photons = 2;
         void update(std::map<std::string, Raytracer::ISceneObject*> sceneObjects);
         void updateRayPixels();
+        void setAngle(sf::IntRect view_rect, sf::Vector2u pixArea, double _fov);
 
     protected:
     private:
 };
 
-Ray::Ray(Math::Point3d _o, Math::Point3d _dir)
+inline Ray::Ray(Math::Point3d _o, Math::Point3d _dir)
 {
     origin = _o;
     direction = _dir;
+    color = {0, 0, 0, 0};
 }
 
-Ray::~Ray()
+inline Ray::~Ray()
 {
     ;
 }
 
-void Ray::update(std::map<std::string, Raytracer::ISceneObject*> sceneObjects)
+inline void Ray::update(std::map<std::string, Raytracer::ISceneObject*> sceneObjects)
 {
     for (int i = 0; i < max_photons; i++) {
         photon[i].update(sceneObjects);
@@ -50,7 +53,7 @@ void Ray::update(std::map<std::string, Raytracer::ISceneObject*> sceneObjects)
     }
 }
 
-void Ray::updateRayPixels()
+inline void Ray::updateRayPixels()
 {
     int nbr_of_pixels;
 
@@ -58,6 +61,15 @@ void Ray::updateRayPixels()
     for (int i = 0; i < nbr_of_pixels; i++) {
         pixel[i]->color = this->color;
     }
+}
+
+inline void Ray::setAngle(sf::IntRect view_rect, sf::Vector2u pixArea, double _fov)
+{
+    Math::Point3d ray00_loc((double)pixArea.x / 2, (double)pixArea.y / 2, Math::Point3d::forward.z);
+    Math::Point3d rayXY((double)(view_rect.left * pixArea.x), (double)(view_rect.top * pixArea.y), Math::Point3d::forward.z);
+
+    screenPos = ray00_loc + rayXY;
+    direction = screenPos - origin;
 }
 
 #endif /* !RAY_H */

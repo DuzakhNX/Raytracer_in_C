@@ -77,11 +77,24 @@ public:
     {
         return x * x + y * y + z * z;
     }
+    static const Point3d forward;
+    static const Point3d backward;
+    static const Point3d right;
+    static const Point3d left;
+    static const Point3d up;
+    static const Point3d down;
 
 protected:
 private:
 };
 }
+
+inline const Math::Point3d Math::Point3d::forward(0, 0, 1);
+inline const Math::Point3d Math::Point3d::backward(0, 0, -1);
+inline const Math::Point3d Math::Point3d::right(1, 0, 0);
+inline const Math::Point3d Math::Point3d::left(-1, 0, 0);
+inline const Math::Point3d Math::Point3d::up(0, 1, 0);
+inline const Math::Point3d Math::Point3d::down(0, -1, 0);
 
 inline std::ostream &operator<<(std::ostream &out, const Math::Point3d &v)
 {

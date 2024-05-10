@@ -19,6 +19,7 @@ class IParser {
         virtual ~IParser() {};
         virtual std::map<std::string, Raytracer::ISceneObject*> parseFile(
             std::string _path, Raytracer::IDlLoader *plugins) = 0;
+        virtual std::string getPluginName() = 0;
 
     protected:
     private:

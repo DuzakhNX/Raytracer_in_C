@@ -9,16 +9,20 @@
 #define I_CAMERA_BUILDER_H
 #include <iostream>
 #include <vector>
+#include <SFML/System.hpp>
+#include <IMath.hpp>
+#include <ICamera.hpp>
 
 namespace Camera
 {
 class ICameraBuilder {
     public:
-        virtual ~ICameraBuilder() {};
-        virtual void setResolution(std::vector<std::string> _data) {};
-        virtual void setFov(std::vector<std::string> _data) {};
-        virtual void setPosition(std::vector<std::string> _data) {};
-        virtual void setRotation(std::vector<std::string> _data) {};
+        virtual ~ICameraBuilder() = 0;
+        virtual void setResolution(sf::Vector2u resolution) = 0;
+        virtual void setFov(double _fov) = 0;
+        virtual void setPosition(Math::Point3d pos) = 0;
+        virtual void setRotation(Math::Point3d rot) = 0;
+        virtual Camera::ICamera *getCamera() = 0;
 
     protected:
     private:

@@ -12,6 +12,7 @@
 #include <memory>
 #include <ICameraBuilder.hpp>
 #include <ICamera.hpp>
+#include <IParser.hpp>
 
 namespace Camera
 {
@@ -19,13 +20,13 @@ class CameraDirector {
     public:
         CameraDirector();
         ~CameraDirector();
-        void assignCameraBuilder(std::unique_ptr<ICameraBuilder> _builder) {};
-        void buildCamera(std::vector<std::string> _data) {};
-        void freeCameraBuilder() {};
+        void assignCameraBuilder(std::shared_ptr<ICameraBuilder *> _builder);
+        void buildCamera(Parser::IParser *parser);
+        void freeCameraBuilder();
 
     protected:
     private:
-        std::unique_ptr<ICameraBuilder> m_builder;
+        std::shared_ptr<Camera::ICameraBuilder *> m_builder;
 };
 }
 

@@ -11,7 +11,9 @@
                 "${workspaceFolder}/Raytracer/SceneObject/SceneObjectFactory",
                 "${workspaceFolder}/Raytracer/Parser",
                 "${workspaceFolder}/Raytracer/Math.plugin",
-                "${workspaceFolder}/Raytracer/SceneObject/Camera/Ray"
+                "${workspaceFolder}/Raytracer/SceneObject/Camera/Ray",
+                "${workspaceFolder}/Raytracer/SceneObject/Camera/CameraFactory.plugin",
+                "${workspaceFolder}/Raytracer/SceneObject/Camera/DefCamera.plugin"
             ],
             "defines": [],
             "compilerPath": "/usr/bin/gcc",

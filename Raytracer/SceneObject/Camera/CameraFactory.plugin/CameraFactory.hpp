@@ -11,6 +11,7 @@
 #include <vector>
 #include <memory>
 #include <ISceneObjectFactory.hpp>
+#include <CameraDirector.hpp>
 
 namespace Camera
 {
@@ -18,8 +19,8 @@ class CameraFactory : public Raytracer::ISceneObjectFactory {
     public:
         CameraFactory();
         ~CameraFactory();
-        std::unique_ptr<Raytracer::ISceneObject> create(std::vector<std::string> _data) {};
-
+        std::shared_ptr<Raytracer::ISceneObject *>
+        create(Parser::IParser *parser, Raytracer::IDlLoader *plugins) override;
     protected:
     private:
 };

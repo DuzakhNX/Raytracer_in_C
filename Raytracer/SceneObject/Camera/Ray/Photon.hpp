@@ -31,7 +31,7 @@ class Photon {
     private:
 };
 
-void Photon::update(std::map<std::string, Raytracer::ISceneObject*> sceneObjects)
+inline void Photon::update(std::map<std::string, Raytracer::ISceneObject*> sceneObjects)
 {
     // incomingLight = 0;
     // rayColor = 1;
@@ -39,6 +39,7 @@ void Photon::update(std::map<std::string, Raytracer::ISceneObject*> sceneObjects
         // collision(sceneObjects);
         if (false/*this->didHit*/) {
             //update photon color;
+            //;
         } else {
             //addAmbientLight();
             break;

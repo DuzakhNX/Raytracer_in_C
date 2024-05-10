@@ -6,6 +6,7 @@
 -IRaytracer/SceneObject/Camera/BetaCamera.plugin
 -IRaytracer/SceneObject/Camera/CameraFactory.plugin
 -IRaytracer/SceneObject/Camera/DefCamera.plugin
+-IRaytracer/SceneObject/Camera/Ray
 -IRaytracer/SceneObject/Light/AmbientLight.plugin
 -IRaytracer/SceneObject/Light/DirectionalLight.plugin
 -IRaytracer/SceneObject/Light/LightFactory.plugin

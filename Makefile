@@ -22,7 +22,6 @@ LINKER	=	-lconfig++
 LINKER	+=	-lsfml-graphics -lsfml-window -lsfml-system
 
 all:
-	echo dumpp
 	./Tools/PluginManager.sh $(PLUGIN_DIR)
 	g++ $(HEADERS) $(LINKER) $(ALL_CPP) -o $(PROG_NAME)
 
