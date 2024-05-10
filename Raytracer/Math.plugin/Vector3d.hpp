@@ -9,13 +9,6 @@
 #define VECTOR3D_H
 #include <Point3d.hpp>
 
-class Vector3d {
-    public:
-        Vector3d();
-        ~Vector3d();
-
-    protected:
-    private:
-};
+using Vector3d = Math::Point3d;
 
 #endif /* !VECTOR3D_H */

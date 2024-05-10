@@ -13,7 +13,8 @@
                 "${workspaceFolder}/Raytracer/Math.plugin",
                 "${workspaceFolder}/Raytracer/SceneObject/Camera/Ray",
                 "${workspaceFolder}/Raytracer/SceneObject/Camera/CameraFactory.plugin",
-                "${workspaceFolder}/Raytracer/SceneObject/Camera/DefCamera.plugin"
+                "${workspaceFolder}/Raytracer/SceneObject/Camera/DefCamera.plugin",
+                "${workspaceFolder}/Raytracer/SceneObject/Primitive/PrimitiveFactory.plugin"
             ],
             "defines": [],
             "compilerPath": "/usr/bin/gcc",

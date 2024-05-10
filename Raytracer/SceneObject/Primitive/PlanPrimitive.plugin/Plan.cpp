@@ -7,10 +7,11 @@
 
 #include "Plan.hpp"
 
-Primitive::Plan::Plan()
+Primitive::Plan::Plan(Point3d postion, Vector3d direction)
 {
 }
 
 Primitive::Plan::~Plan()
 {
 }
+
