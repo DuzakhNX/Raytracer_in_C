@@ -36,8 +36,8 @@ inline void Photon::update(std::map<std::string, Raytracer::ISceneObject*> scene
     // incomingLight = 0;
     // rayColor = 1;
     for (int i = 0; i < max_bounce; i++) {
-        // collision(sceneObjects);
-        if (false/*this->didHit*/) {
+        //this->dist = collision(sceneObjects);
+        if (false/*this->dist*/) {
             //update photon color;
             //;
         } else {

@@ -14,6 +14,8 @@
 #include <iostream>
 #include <map>
 #include <memory>
+#include <SFML/Graphics.hpp>
+#include <SFML/System.hpp>
 
 namespace Raytracer
 {
@@ -24,13 +26,18 @@ class Engine {
         ~Engine();
         void run();
         Parser::IParser *loadParser(std::string _plugin_name);
+        void initCamera();
 
     protected:
         Raytracer::DlLoader m_plugins;
         // IParser Dependencies
         std::shared_ptr<Parser::IParser*> m_fileParser;
         // ISceneObject Dependencies
-        std::map<std::string, Raytracer::ISceneObject*> m_hierarchy;
+        std::map<std::string, std::shared_ptr<Raytracer::ISceneObject*>> m_hierarchy;
+        // Screen
+        sf::RenderWindow window;
+        sf::Event event;
+        sf::Image viewport;
     private:
         char *_initial_config_file;
         bool running;

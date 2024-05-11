@@ -33,16 +33,54 @@ Raytracer::Engine::Engine(char *_configfile_path)
     _initial_config_file = strdup(_configfile_path);
     m_plugins.loadPlugins("./plugins", Raytracer::Dl_e::DL_RECURSIV);
     m_fileParser = std::make_shared<Parser::IParser*>(loadParser("libconfigxx"));
+    viewport.create(500, 281);
+    window.create(sf::VideoMode(viewport.getSize().x, viewport.getSize().y),
+                  "Raytracer",
+                  sf::Style::Close,
+                  sf::ContextSettings(sf::ContextSettings::Default));
+    auto desktop = sf::VideoMode::getDesktopMode();
+    window.setPosition({(int)desktop.width / 2 - (int)(window.getSize().x) / 2,
+                        (int)desktop.height / 2 - (int)(window.getSize().y) / 2});
+    window.setFramerateLimit(30);
 }
 
 void Raytracer::Engine::run()
 {
     if (_initial_config_file) {
-        (*m_fileParser.get())->parseFile(_initial_config_file, &m_plugins);
+        m_hierarchy = (*m_fileParser.get())
+                      ->parseFile(_initial_config_file, &m_plugins);
     }
+    initCamera();
+    std::cout << "initCamera Done" << std::endl;
     while (running) {
-        std::cout << "Running Engine" << std::endl;
-        running = false;
+        if (window.isOpen()) {
+            while (window.pollEvent(event)) {
+                if (event.type == sf::Event::Closed) {
+                    window.close();
+                    running = false;
+                }
+            }
+            sf::Texture texture;
+            texture.loadFromImage(viewport, sf::IntRect());
+            sf::Sprite sprite;
+            sprite.setTexture(texture, false);
+            window.draw(sprite, sf::RenderStates::Default);
+            window.display();
+        }
+    }
+}
+
+void Raytracer::Engine::initCamera()
+{
+    Raytracer::ISceneObject* so = nullptr;
+
+    for (auto elem : m_hierarchy) {
+        std::cout << elem.first << std::endl;
+        so = (*elem.second.get());
+        if (so->soType == "Camera") {
+            std::cout << "setupCamera()" << std::endl;
+            so->setupCamera(viewport);
+        }
     }
 }
 

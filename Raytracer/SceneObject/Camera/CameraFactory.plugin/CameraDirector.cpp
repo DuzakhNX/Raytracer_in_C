@@ -18,8 +18,12 @@ void Camera::CameraDirector::assignCameraBuilder(std::shared_ptr<ICameraBuilder 
 
 void Camera::CameraDirector::buildCamera(Parser::IParser *parser)
 {
-    parser->getPluginName();
-    std::cout << "CameraDirector using builder to builder Camera" << std::endl;
+    std::cout << "Building Camera: START" << std::endl;
+    (*m_builder.get())->setResolution(parser->getDim2d("resolution"));
+    (*m_builder.get())->setPosition(parser->getPosition("position"));
+    (*m_builder.get())->setRotation(parser->getRotation("rotation"));
+    (*m_builder.get())->setFov(parser->getDouble("fieldOfView"));
+    std::cout << "Building Camera: DONE" << std::endl;
 }
 
 void Camera::CameraDirector::freeCameraBuilder()

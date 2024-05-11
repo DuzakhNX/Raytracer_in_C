@@ -20,14 +20,17 @@ void Parser::libconfigxx::addSceneObject(const libconfig::Setting& parent)
     Raytracer::ISceneObjectFactory *(*get_Factory) () = nullptr;
     
 
-    std::cout << parent.getName() << std::endl;
+    std::cout << "found plugin: " << parent.getName() << std::endl;
     get_SOType = (std::string (*) ())
                  m_plugins->getPluginSym(parent.getName(), "get_SOType");
     get_Factory = (Raytracer::ISceneObjectFactory *(*) ())
                   m_plugins->getPluginSym(get_SOType() + "Factory", "get_Factory");
     soFactory = get_Factory();
     so_shared_ptr = soFactory->create(this, this->m_plugins);
-    std::cout << get_SOType() << "DONE" << std::endl;    
+    auto new_so = std::pair<std::string, std::shared_ptr<Raytracer::ISceneObject *>>
+    (parent.getName() + std::to_string(sceneObjects.size()), so_shared_ptr);
+    sceneObjects.emplace(new_so);
+    puts("");
 }
 
 void Parser::libconfigxx::parseConfig(const libconfig::Setting& parent, int _n)
@@ -41,7 +44,7 @@ void Parser::libconfigxx::parseConfig(const libconfig::Setting& parent, int _n)
     for (int i = 0; i < len; i++) {
         std::cout << ident << "$> " << parent[i].getPath() << std::endl;
         if (plugins.find(parent[i].getName()) != plugins.end()) {
-            std::cout << ident << "found create " << parent[i].getPath() << std::endl;
+            std::cout << ident << "In path: " << parent[i].getPath() << std::endl;
             settingpath = parent[i].getPath();
             addSceneObject(parent[i]);
         } else {
@@ -51,14 +54,14 @@ void Parser::libconfigxx::parseConfig(const libconfig::Setting& parent, int _n)
     }
 }
 
-std::map<std::string, Raytracer::ISceneObject*>
+std::map<std::string, std::shared_ptr<Raytracer::ISceneObject*>>
     Parser::libconfigxx::parseFile(
         std::string _path, Raytracer::IDlLoader *plugins)
 {
     cfg.readFile(_path.c_str());
     libconfig::Setting& root = cfg.getRoot();
     this->m_plugins = plugins;
-    printf("Parsing\n");
+    printf("Parsing\n\n");
     parseConfig(root, 0);
     return sceneObjects;
 }
@@ -69,6 +72,40 @@ std::string Parser::libconfigxx::getPluginName()
 
     pluginName = settingpath.substr(settingpath.find_last_of('/') + 1);
     return pluginName;
+}
+
+sf::Vector2u Parser::libconfigxx::getDim2d(std::string _varname)
+{
+    libconfig::Setting& sett = cfg.lookup(settingpath + '.' + _varname);
+    std::cout << sett.getName() << std::endl;
+    return sf::Vector2u(sett[0], sett[1]);
+}
+
+Math::Point3d Parser::libconfigxx::getPosition(std::string _varname)
+{
+    libconfig::Setting& sett = cfg.lookup(settingpath + '.' + _varname);
+    std::cout << sett.getName() << std::endl;
+    return Math::Point3d(sett[0], sett[1], sett[2]);
+}
+Math::Point3d Parser::libconfigxx::getRotation(std::string _varname)
+{
+    libconfig::Setting& sett = cfg.lookup(settingpath + '.' + _varname);
+    std::cout << sett.getName() << std::endl;
+    return Math::Point3d(sett[0], sett[1], sett[2]);
+}
+double Parser::libconfigxx::getDouble(std::string _varname)
+{
+    libconfig::Setting& sett = cfg.lookup(settingpath + '.' + _varname);
+    std::cout << sett.getName() << std::endl;
+    return sett;
+}
+std::vector<std::any> Parser::libconfigxx::getParameter()
+{
+    return std::vector<std::any>();
+}
+std::any Parser::libconfigxx::getMaterial(std::string _varname)
+{
+    return std::any();
 }
 
 Parser::libconfigxx::~libconfigxx()

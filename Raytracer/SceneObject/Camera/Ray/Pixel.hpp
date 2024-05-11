@@ -14,6 +14,11 @@
 class Pixel {
     public:
         Pixel() {};
+        Pixel(int x, int y)
+        {
+            pos.x = x;
+            pos.y = y;
+        }
         ~Pixel() {};
         sf::Vector2u pos;
         sf::Color color;

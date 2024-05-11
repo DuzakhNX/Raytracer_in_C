@@ -16,7 +16,11 @@ namespace Camera
 class ICamera : public Raytracer::ISceneObject {
     public:
         virtual ~ICamera() {};
-        virtual void setupRays(sf::Image _viewport, sf::Vector2u _dim) = 0;
+        virtual void setupRays(sf::Image &_viewport, sf::Vector2u _dim) = 0;
+        void setupCamera(sf::Image &viewport) override
+        {
+            setupRays(viewport, viewport.getSize());
+        }
 
         Math::Point3d dirVect;
         double focalDist = 1.0;

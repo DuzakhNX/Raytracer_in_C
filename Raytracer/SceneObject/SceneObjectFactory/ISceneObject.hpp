@@ -28,6 +28,8 @@ class ISceneObject {
     public:
         virtual ~ISceneObject() {};
         Transform transform;
+        std::string soType;
+        virtual void setupCamera(sf::Image &viewport) = 0;
 
     protected:
     private:
