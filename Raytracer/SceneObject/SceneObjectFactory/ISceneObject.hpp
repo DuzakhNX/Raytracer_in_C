@@ -8,6 +8,7 @@
 #ifndef I_SCENE_OBJECT_H
 #define I_SCENE_OBJECT_H
 #include <Point3d.hpp>
+#include <Vector.hpp>
 #include <Vector3d.hpp>
 
 namespace Raytracer
@@ -18,6 +19,7 @@ class Transform {
         Math::Point3d rotation;
         Math::Point3d scale;
         Vector3d direction;
+        Vector normal;
     protected:
     private:
 };

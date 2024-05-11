@@ -15,6 +15,9 @@
 #include <memory>
 
 namespace Math {
+
+const double pi = 3.1415926535897932385;
+
 class Point3d
 {
 public:

@@ -10,6 +10,7 @@
 #include <IPrimitive.hpp>
 #include <Point3d.hpp>
 #include <Vector3d.hpp>
+#include <Vector.hpp>
 
 using namespace Math;
 
@@ -18,9 +19,10 @@ namespace Primitive
     class Plan : public Primitive::IPrimitive
     {
     public:
-        Plan(Point3d, Vector3d);
-        Point3d *collideWith(std::shared_ptr<Vector3d>);
-        Vector3d getNormal();
+        Plan(Vector);
+        ~Plan() = default;
+        Point3d *collideWith(std::shared_ptr<Vector>);
+        Vector getNormal();
 
     protected:
     private:

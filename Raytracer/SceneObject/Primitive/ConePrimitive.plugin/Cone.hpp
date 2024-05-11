@@ -7,17 +7,29 @@
 
 #ifndef CONE_PRIMITIVE_H
 #define CONE_PRIMITIVE_H
+#include <IPrimitive.hpp>
+#include <Point3d.hpp>
+#include <Vector3d.hpp>
+#include <Vector.hpp>
+
+using namespace Math;
 
 namespace Primitive
 {
-class Cone {
+    class Cone : public Primitive::IPrimitive
+    {
     public:
-        Cone();
-        ~Cone();
+        double rayon;
+        double height;
+        Cone(Vector, double, double);
+        ~Cone() = default;
+        Point3d *collideWith(std::shared_ptr<Vector>);
+        Vector getNormal();
+        bool hitBase(std::shared_ptr<Vector>);
 
     protected:
     private:
-};
+    };
 }
 
 #endif /* !CONE_PRIMITIVE_H */
