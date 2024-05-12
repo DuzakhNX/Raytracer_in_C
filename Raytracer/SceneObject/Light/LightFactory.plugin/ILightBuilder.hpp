@@ -15,9 +15,10 @@ namespace Light
 class ILightBuilder {
     public:
         virtual ~ILightBuilder() {};
-        virtual void setDiffuseMultiplier(std::vector<std::string> _data) {};
-        virtual void setAmbientMultiplier(std::vector<std::string> _data) {};
-        virtual void setPosition(std::vector<std::string> _data) {};
+        virtual void setDiffuseMultiplier(float diffuse) = 0;
+        virtual void setAmbientMultiplier(float ambient) = 0;
+        virtual void setPosition(Math::Point3d pos) = 0;
+        virtual Light::ILight *getLight() = 0;
 
     protected:
     private:

@@ -9,6 +9,7 @@
 #define PRIMITIVE_FACTORY_H
 #include <ISceneObjectFactory.hpp>
 #include <iostream>
+#include <PrimitiveDirector.hpp>
 #include <vector>
 #include <memory>
 
@@ -18,7 +19,7 @@ class PrimitiveFactory : public Raytracer::ISceneObjectFactory {
     public:
         PrimitiveFactory();
         ~PrimitiveFactory();
-        std::unique_ptr<Raytracer::ISceneObject> create(std::vector<std::string> _data) {};
+        std::shared_ptr<Raytracer::ISceneObject *> create(Parser::IParser *parser, Raytracer::IDlLoader *plugins) override;
 
     protected:
     private:

@@ -12,14 +12,14 @@
 #include <memory>
 #include <ISceneObjectFactory.hpp>
 #include <ISceneObject.hpp>
+#include <LightDirector.hpp>
 
 namespace Light {
 class LightFactory : public Raytracer::ISceneObjectFactory {
     public:
         LightFactory();
         ~LightFactory();
-        std::unique_ptr<Raytracer::ISceneObject> create(std::vector<std::string> _data) {};
-
+        std::shared_ptr<Raytracer::ISceneObject *> create(Parser::IParser *, Raytracer::IDlLoader *) override;
 
     protected:
     private:

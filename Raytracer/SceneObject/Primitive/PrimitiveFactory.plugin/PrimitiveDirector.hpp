@@ -11,6 +11,7 @@
 #include <vector>
 #include <memory>
 #include <IPrimitiveBuilder.hpp>
+#include <IParser.hpp>
 #include <IPrimitive.hpp>
 
 namespace Primitive
@@ -19,13 +20,13 @@ class PrimitiveDirector {
     public:
         PrimitiveDirector();
         ~PrimitiveDirector();
-        void assignPrimitiveBuilder(std::unique_ptr<IPrimitiveBuilder> _builder) {};
-        void buildPrimitve(std::vector<std::string> _data) {};
-        void freePrimitive() {};
+        void assignPrimitiveBuilder(std::shared_ptr<IPrimitiveBuilder *> _builder);
+        void buildPrimitive(Parser::IParser *parser);
+        void freePrimitive();
 
     protected:
     private:
-        std::unique_ptr<IPrimitiveBuilder> m_builder;
+        std::shared_ptr<IPrimitiveBuilder *> m_builder;
 };
 }
 
