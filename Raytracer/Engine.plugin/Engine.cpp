@@ -51,7 +51,10 @@ void Raytracer::Engine::run()
                       ->parseFile(_initial_config_file, &m_plugins);
     }
     initCamera();
-    std::cout << "initCamera Done" << std::endl;
+    ISceneObject * camera = findSO("Camera");
+    if (camera) {
+        camera->renderScene(m_hierarchy);
+    }
     while (running) {
         if (window.isOpen()) {
             while (window.pollEvent(event)) {
@@ -68,6 +71,19 @@ void Raytracer::Engine::run()
             window.display();
         }
     }
+}
+
+Raytracer::ISceneObject *Raytracer::Engine::findSO(std::string soType)
+{
+    Raytracer::ISceneObject* so = nullptr;
+
+    for (auto elem : m_hierarchy) {
+        so = (*elem.second.get());
+        if (so->soType == "Camera") {
+            return so;
+        }
+    }
+    return nullptr;
 }
 
 void Raytracer::Engine::initCamera()

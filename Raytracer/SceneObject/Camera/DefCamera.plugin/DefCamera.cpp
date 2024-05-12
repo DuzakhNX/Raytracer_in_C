@@ -32,9 +32,9 @@ void Camera::DefCamera::setupRays(sf::Image &_viewport, sf::Vector2u _dim)
         m_res.y = _dim.y;
     }
     for (int h = 0; h < m_res.y; h++) {
-        printf("height[%d]\n", h + 1);
+        //printf("height[%d]\n", h + 1);
         for (int w = 0; w < m_res.x; w++) {
-            printf("    pixel[%d][%d] ", h + 1, w + 1);
+            //printf("    pixel[%d][%d] ", h + 1, w + 1);
             Ray new_ray(transform.position, dirVect);
             sf::IntRect cam_rect = {w,
                                     h,

@@ -23,7 +23,7 @@ namespace Primitive
         double height;
         Cone(Vector, double, double);
         ~Cone() = default;
-        Point3d *collideWith(std::shared_ptr<Vector>);
+        Point3d *collideWith(std::shared_ptr<Vector>, std::shared_ptr<Point3d> hitPos);
         Vector getNormal();
         bool hitBase(std::shared_ptr<Vector>);
 

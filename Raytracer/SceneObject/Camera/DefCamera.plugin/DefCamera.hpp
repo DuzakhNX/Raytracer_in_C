@@ -21,7 +21,6 @@ class DefCamera : public Camera::ICamera {
         DefCamera(sf::Image _viewport, sf::Vector2u _dim);
         ~DefCamera();
         void setupRays(sf::Image &_viewport, sf::Vector2u _dim) override;
-        std::vector<Ray> ray;
 
     protected:
     private:

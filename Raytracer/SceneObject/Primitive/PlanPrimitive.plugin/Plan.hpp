@@ -21,7 +21,7 @@ namespace Primitive
     public:
         Plan(Vector);
         ~Plan() = default;
-        Point3d *collideWith(std::shared_ptr<Vector>);
+        Point3d *collideWith(std::shared_ptr<Vector>, std::shared_ptr<Point3d> hitPos);
         Vector getNormal();
 
     protected:

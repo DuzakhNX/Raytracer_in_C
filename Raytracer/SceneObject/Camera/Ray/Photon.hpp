@@ -25,22 +25,48 @@ class Photon {
         Math::Point3d direction;
         sf::Color color;
         int max_bounce = 3;
-        void update(std::map<std::string, Raytracer::ISceneObject*> sceneObjects);
+        double dist = INFINITY;
+        Raytracer::ISceneObject *hitSO;
+        void update(std::map<std::string, std::shared_ptr<Raytracer::ISceneObject*>> sceneObjects);
+        void collision(std::map<std::string, std::shared_ptr<Raytracer::ISceneObject*>> sceneObjects);
 
     protected:
     private:
 };
 
-inline void Photon::update(std::map<std::string, Raytracer::ISceneObject*> sceneObjects)
+inline void Photon::collision(std::map<std::string, std::shared_ptr<Raytracer::ISceneObject*>> sceneObjects)
+{
+    Raytracer::ISceneObject *so = nullptr;
+    bool didHit;
+    double newDist = 0;
+    std::shared_ptr<Math::Point3d> hitPoint(new Math::Point3d());
+
+    dist = INFINITY;
+    hitSO = nullptr;
+    for (auto curSO : sceneObjects) {
+        so = (*curSO.second.get());
+        if (so->soType == "Primitive") {
+            didHit = so->primitiveCollision(Math::Vector(origin, direction), hitPoint);
+            if (didHit && (newDist = (*hitPoint - origin).length()) < dist) {
+                dist = newDist;
+                hitSO = so;
+            }
+        }
+    }
+}
+
+inline void Photon::update(std::map<std::string, std::shared_ptr<Raytracer::ISceneObject*>> sceneObjects)
 {
     // incomingLight = 0;
     // rayColor = 1;
     for (int i = 0; i < max_bounce; i++) {
-        //this->dist = collision(sceneObjects);
-        if (false/*this->dist*/) {
+        collision(sceneObjects);
+        if (hitSO) {
+            printf("Photon Hit\n");
             //update photon color;
             //;
         } else {
+            printf("Photon in void\n");
             //addAmbientLight();
             break;
         }

@@ -21,11 +21,10 @@ class Ray {
         Math::Point3d origin;
         Math::Point3d direction;
         Math::Point3d screenPos;
-        std::vector<Photon> photon;
         sf::Color color;
         std::vector<Pixel> pixel;
         int max_photons = 2;
-        void update(std::map<std::string, Raytracer::ISceneObject*> sceneObjects);
+        void update(std::map<std::string, std::shared_ptr<Raytracer::ISceneObject*>> sceneObjects);
         void updateRayPixels();
         void setAngle(sf::IntRect cam_rect, double focalDist, double _fov);
         void setPixels(sf::Vector2u pixArea, int width, int height);
@@ -47,12 +46,14 @@ inline Ray::~Ray()
     ;
 }
 
-inline void Ray::update(std::map<std::string, Raytracer::ISceneObject*> sceneObjects)
+inline void Ray::update(std::map<std::string, std::shared_ptr<Raytracer::ISceneObject*>> sceneObjects)
 {
     for (int i = 0; i < max_photons; i++) {
-        photon[i].update(sceneObjects);
-        color += photon[i].color;
+        Photon aphoton(origin, direction);
+        aphoton.update(sceneObjects);
+        color += aphoton.color;
     }
+    printf("\n");
 }
 
 inline void Ray::updateRayPixels()
@@ -83,15 +84,17 @@ inline void Ray::setAngle(sf::IntRect cam_rect, double focalDist, double _fov)
 
     screenPos = pixel00_loc + (cam_rect.left * pixel_delta_u) + (cam_rect.top * pixel_delta_v);
     direction = screenPos - origin;
-    std::cout << screenPos << ' ' << direction << ' ' << std::endl;
+    //std::cout << screenPos << ' ' << direction << ' ' << std::endl;
 }
 
 inline void Ray::setPixels(sf::Vector2u pixArea, int width, int height)
 {
+    double col;
+
+    col = direction.length() * 255;
     for (int h = height * pixArea.y; h <= pixArea.y * (height + 1); h++) {
         for (int w = width * pixArea.x; w <= pixArea.x * (width + 1); w++) {
             auto new_pix = Pixel(w, h);
-            auto col = sqrt(pow(screenPos.x * 255, 2) + pow(screenPos.y * 255, 2));
             new_pix.color.r = col;
             new_pix.color.g = col;
             new_pix.color.b = col;

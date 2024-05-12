@@ -31,6 +31,9 @@ class ISceneObject {
         Transform transform;
         std::string soType;
         virtual void setupCamera(sf::Image &viewport) = 0;
+        virtual void renderScene(std::map<std::string, std::shared_ptr<Raytracer::ISceneObject*>> m_hierarchy) = 0;
+        virtual bool primitiveCollision(Math::Vector photon_dir,
+                                        std::shared_ptr<Math::Point3d> hitPos) = 0;
 
     protected:
     private:
