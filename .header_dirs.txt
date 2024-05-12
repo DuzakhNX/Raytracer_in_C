@@ -12,6 +12,8 @@
 -IRaytracer/SceneObject/Light/LightFactory.plugin
 -IRaytracer/SceneObject/Primitive/ConePrimitive.plugin
 -IRaytracer/SceneObject/Primitive/CylinderPrimitive.plugin
+-IRaytracer/SceneObject/Primitive/Material
+-IRaytracer/SceneObject/Primitive/Material/FlatColor.plugin
 -IRaytracer/SceneObject/Primitive/PlanPrimitive.plugin
 -IRaytracer/SceneObject/Primitive/PrimitiveFactory.plugin
 -IRaytracer/SceneObject/Primitive/SpherePrimitive.plugin

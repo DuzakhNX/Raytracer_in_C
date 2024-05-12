@@ -14,6 +14,7 @@
 #include <SFML/System.hpp>
 #include <Point3d.hpp>
 #include <any>
+#include <IMaterial.hpp>
 
 namespace Parser
 {
@@ -29,7 +30,7 @@ class IParser {
         virtual Math::Point3d getRotation(std::string _varname) = 0;
         virtual double getDouble(std::string _varname) = 0;
         virtual std::vector<std::any> getParameter() = 0;
-        virtual std::any getMaterial(std::string _varname) = 0;
+        virtual Material::IMaterial *getMaterial(std::string _varname) = 0;
 
     protected:
     private:

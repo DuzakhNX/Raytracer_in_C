@@ -11,7 +11,6 @@ Parser::libconfigxxFactory::libconfigxxFactory()
 {
 }
 
-
 Parser::IParser *Parser::libconfigxxFactory::create()
 {
     return new Parser::libconfigxx;

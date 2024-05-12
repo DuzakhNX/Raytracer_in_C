@@ -103,9 +103,30 @@ std::vector<std::any> Parser::libconfigxx::getParameter()
 {
     return std::vector<std::any>();
 }
-std::any Parser::libconfigxx::getMaterial(std::string _varname)
+Material::IMaterial *Parser::libconfigxx::getMaterial(std::string _varname)
 {
-    return std::any();
+    Material::IMaterial *(*materialFactory) (std::vector<std::any>) = nullptr;
+    Material::IMaterial *material = nullptr;
+    libconfig::Setting& sett = cfg.lookup(settingpath + '.' + _varname);
+    std::string materialType = sett["type"];
+
+    materialFactory = (Material::IMaterial *(*) (std::vector<std::any>))
+                      m_plugins->getPluginSym(materialType, "get_MaterialFactory");
+    std::vector<std::any> source_val;
+    int nbr = 0;
+    std::string str;
+    for (int i = 0; i < sett["source"].getLength(); i++) {
+        if (sett["source"][i].isNumber()) {
+            nbr = sett["source"][i];
+            source_val.push_back(nbr);
+        }
+        if (sett["source"][i].isScalar()) {
+            str = sett["source"][i].c_str();
+            source_val.push_back(str);
+        }
+    }
+    material = materialFactory(source_val);
+    return material;
 }
 
 Parser::libconfigxx::~libconfigxx()

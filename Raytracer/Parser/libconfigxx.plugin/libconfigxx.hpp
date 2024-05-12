@@ -15,6 +15,8 @@
 #include <ISceneObject.hpp>
 #include <libconfig.h++>
 #include <Point3d.hpp>
+#include <IMaterial.hpp>
+#include <IMaterialFactory.hpp>
 
 namespace Parser
 {
@@ -32,7 +34,7 @@ class libconfigxx : public Parser::IParser {
         Math::Point3d getRotation(std::string _varname) override;
         double getDouble(std::string _varname) override;
         std::vector<std::any> getParameter() override;
-        std::any getMaterial(std::string _varname) override;
+        Material::IMaterial *getMaterial(std::string _varname) override;
 
         std::string settingpath;
     private:
