@@ -22,7 +22,7 @@ class PrimitiveDirector {
         ~PrimitiveDirector();
         void assignPrimitiveBuilder(std::shared_ptr<IPrimitiveBuilder *> _builder);
         void buildPrimitive(Parser::IParser *parser);
-        void freePrimitive();
+        void freePrimitiveBuilder();
 
     protected:
     private:

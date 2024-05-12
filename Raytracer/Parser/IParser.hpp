@@ -29,7 +29,7 @@ class IParser {
         virtual Math::Point3d getPosition(std::string _varname) = 0;
         virtual Math::Point3d getRotation(std::string _varname) = 0;
         virtual double getDouble(std::string _varname) = 0;
-        virtual std::vector<std::any> getParameter() = 0;
+        virtual std::map<std::string, std::any> getParameter() = 0;
         virtual Material::IMaterial *getMaterial(std::string _varname) = 0;
 
     protected:

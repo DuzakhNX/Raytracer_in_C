@@ -99,10 +99,11 @@ double Parser::libconfigxx::getDouble(std::string _varname)
     std::cout << sett.getName() << std::endl;
     return sett;
 }
-std::vector<std::any> Parser::libconfigxx::getParameter()
+std::map<std::string, std::any> Parser::libconfigxx::getParameter()
 {
-    return std::vector<std::any>();
+    return std::map<std::string, std::any>();
 }
+
 Material::IMaterial *Parser::libconfigxx::getMaterial(std::string _varname)
 {
     Material::IMaterial *(*materialFactory) (std::vector<std::any>) = nullptr;

@@ -33,7 +33,7 @@ class libconfigxx : public Parser::IParser {
         Math::Point3d getPosition(std::string _varname) override;
         Math::Point3d getRotation(std::string _varname) override;
         double getDouble(std::string _varname) override;
-        std::vector<std::any> getParameter() override;
+        std::map<std::string, std::any> getParameter() override;
         Material::IMaterial *getMaterial(std::string _varname) override;
 
         std::string settingpath;
