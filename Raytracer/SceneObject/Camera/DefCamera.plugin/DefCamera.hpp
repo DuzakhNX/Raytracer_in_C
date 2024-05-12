@@ -11,6 +11,7 @@
 #include <ICameraBuilder.hpp>
 #include <SFML/Graphics.hpp>
 #include <Ray.hpp>
+#include <Vector3d.hpp>
 
 namespace Camera
 {

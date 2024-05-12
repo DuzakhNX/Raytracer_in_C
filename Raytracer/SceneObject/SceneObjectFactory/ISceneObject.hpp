@@ -10,6 +10,7 @@
 #include <Point3d.hpp>
 #include <Vector.hpp>
 #include <Vector3d.hpp>
+#include <SFML/Graphics.hpp>
 
 namespace Raytracer
 {
@@ -19,7 +20,7 @@ class Transform {
         Math::Point3d rotation;
         Math::Point3d scale;
         Vector3d direction;
-        Vector normal;
+        Math::Vector normal;
     protected:
     private:
 };

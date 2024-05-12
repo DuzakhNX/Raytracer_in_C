@@ -37,10 +37,12 @@ void Camera::DefCamera::setupRays(sf::Image &_viewport, sf::Vector2u _dim)
             printf("    pixel[%d][%d] ", h + 1, w + 1);
             Ray new_ray(transform.position, dirVect);
             sf::IntRect cam_rect = {w,
-                                     h,
-                                     (int)m_res.x,
-                                     (int)m_res.y};
-            new_ray.setAngle(cam_rect, pixArea, m_fov);
+                                    h,
+                                    (int)m_res.x,
+                                    (int)m_res.y};
+            new_ray.setAngle(cam_rect,
+                            (transform.position - Math::Point3d::backward).length(),
+                             m_fov);
             new_ray.setPixels(pixArea, w, h);
             new_ray.setPixelsColor(_viewport, w, h);
             ray.push_back(new_ray);

@@ -27,7 +27,7 @@ class Ray {
         int max_photons = 2;
         void update(std::map<std::string, Raytracer::ISceneObject*> sceneObjects);
         void updateRayPixels();
-        void setAngle(sf::IntRect cam_rect, sf::Vector2u pixArea, double _fov);
+        void setAngle(sf::IntRect cam_rect, double focalDist, double _fov);
         void setPixels(sf::Vector2u pixArea, int width, int height);
         void setPixelsColor(sf::Image &_viewport, int w, int h);
 
@@ -65,25 +65,23 @@ inline void Ray::updateRayPixels()
     }
 }
 
-inline void Ray::setAngle(sf::IntRect cam_rect, sf::Vector2u pixArea, double _fov)
+inline void Ray::setAngle(sf::IntRect cam_rect, double focalDist, double _fov)
 {
-    Math::Point3d ray00_loc((double)cam_rect.width / 2, (double)cam_rect.height / 2, Math::Point3d::backward.z);
-    Math::Point3d rayXY((double)(cam_rect.left + (pixArea.x / 2)) / cam_rect.width,
-                        (double)(cam_rect.top + (pixArea.y / 2)) / cam_rect.height,
-                        Math::Point3d::backward.z);
+    auto theta = _fov * (Math::pi / 180);
+    auto h = tan(theta/2);
+    auto viewport_height = 2 * h * focalDist;
+    auto viewport_width = viewport_height * (double(cam_rect.width)/cam_rect.height);
+    Vector3d w = unit_vector((origin - Math::Point3d::backward));
+    Vector3d u = unit_vector(cross(Math::Point3d::up, w));
+    Vector3d v = cross(w, u);
+    Math::Point3d viewport_u = viewport_width * u;
+    Math::Point3d viewport_v = viewport_height * (-1 * v);
+    Math::Point3d pixel_delta_u = viewport_u / (cam_rect.width);
+    Math::Point3d pixel_delta_v = viewport_v / (cam_rect.height);
+    Math::Point3d viewport_upper_left = origin - Math::Point3d(0, 0, 1.0) - (viewport_u / 2) - (viewport_v / 2); 
+    Math::Point3d pixel00_loc = viewport_upper_left + (0.5 * (pixel_delta_u + pixel_delta_v)) ;
 
-    /*
-    if (cam_rect.left < cam_rect.width / 2) {
-        rayXY.x *= -1;
-    }
-    if (cam_rect.top < cam_rect.height / 2) {
-        rayXY.y *= 1;
-    }
-    */
-    std::cout << rayXY << ' ';
-    rayXY.x = (2 * rayXY.x) - 1;
-    rayXY.y = 1 - (2 * rayXY.y);
-    screenPos = ray00_loc + rayXY;
+    screenPos = pixel00_loc + (cam_rect.left * pixel_delta_u) + (cam_rect.top * pixel_delta_v);
     direction = screenPos - origin;
     std::cout << screenPos << ' ' << direction << ' ' << std::endl;
 }
@@ -93,7 +91,7 @@ inline void Ray::setPixels(sf::Vector2u pixArea, int width, int height)
     for (int h = height * pixArea.y; h <= pixArea.y * (height + 1); h++) {
         for (int w = width * pixArea.x; w <= pixArea.x * (width + 1); w++) {
             auto new_pix = Pixel(w, h);
-            auto col = sqrt(pow(screenPos.x, 2) + pow(screenPos.y, 2));
+            auto col = sqrt(pow(screenPos.x * 255, 2) + pow(screenPos.y * 255, 2));
             new_pix.color.r = col;
             new_pix.color.g = col;
             new_pix.color.b = col;
