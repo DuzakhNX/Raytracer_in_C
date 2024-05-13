@@ -20,6 +20,7 @@ namespace Primitive
     public:
         double rayon;
         double height;
+        Cylinder() {}
         Cylinder(Vector, double, double);
         ~Cylinder() = default;
         bool collideWith(std::shared_ptr<Vector>, std::shared_ptr<Point3d> hitPos);

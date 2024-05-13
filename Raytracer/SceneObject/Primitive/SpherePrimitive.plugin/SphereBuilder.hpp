@@ -6,8 +6,8 @@
 */
 
 #pragma once
-#include <IPrimitiveBuilder.hpp>
 #include <Sphere.hpp>
+#include <IPrimitiveBuilder.hpp>
 
 namespace Primitive
 {
@@ -19,8 +19,27 @@ namespace Primitive
         {
             sphere.transform.position = pos;
         }
-        void setGeometry(std::map<std::string, std::any>) final
+        void setGeometry(std::map<std::string, std::any> geo) final
         {
+            double x = 0, y = 0, z = 0, ray = 0;
+            if (geo.find("radius") != geo.end())
+            {
+                ray = std::any_cast<double>(geo["radius"]);
+                sphere.rayon = ray;
+            }
+            if (geo.find("x") != geo.end())
+            {
+                x = std::any_cast<double>(geo["x"]);
+            }
+            if (geo.find("y") != geo.end())
+            {
+                y = std::any_cast<double>(geo["y"]);
+            }
+            if (geo.find("z") != geo.end())
+            {
+                z = std::any_cast<double>(geo["z"]);
+            }
+            sphere.transform.direction = Point3d(x + ray, y, z);
         }
         void setMaterial(Material::IMaterial *mat) final
         {

@@ -19,6 +19,7 @@ namespace Primitive
     class Plan : public Primitive::IPrimitive
     {
     public:
+        Plan() {}
         Plan(Vector);
         ~Plan() = default;
         bool collideWith(std::shared_ptr<Vector>, std::shared_ptr<Point3d> hitPos);

@@ -20,7 +20,10 @@
                 "${workspaceFolder}/Raytracer/SceneObject/Primitive/Material/FlatColor.plugin",
                 "${workspaceFolder}/Raytracer/SceneObject/Primitive/Material",
                 "${workspaceFolder}/Raytracer/SceneObject/Light/AmbientLight.plugin",
-                "${workspaceFolder}/Raytracer/SceneObject/Primitive/SpherePrimitive.plugin"
+                "${workspaceFolder}/Raytracer/SceneObject/Primitive/SpherePrimitive.plugin",
+                "${workspaceFolder}/Raytracer/SceneObject/Primitive/PlanPrimitive.plugin",
+                "${workspaceFolder}/Raytracer/SceneObject/Primitive/CylinderPrimitive.plugin",
+                "${workspaceFolder}/Raytracer/SceneObject/Primitive/ConePrimitive.plugin"
             ],
             "defines": [],
             "compilerPath": "/usr/bin/gcc",
