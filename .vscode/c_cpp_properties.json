@@ -19,7 +19,8 @@
                 "${workspaceFolder}/Raytracer/SceneObject/Light/DirectionalLight.plugin",
                 "${workspaceFolder}/Raytracer/SceneObject/Primitive/Material/FlatColor.plugin",
                 "${workspaceFolder}/Raytracer/SceneObject/Primitive/Material",
-                "${workspaceFolder}/Raytracer/SceneObject/Light/AmbientLight.plugin"
+                "${workspaceFolder}/Raytracer/SceneObject/Light/AmbientLight.plugin",
+                "${workspaceFolder}/Raytracer/SceneObject/Primitive/SpherePrimitive.plugin"
             ],
             "defines": [],
             "compilerPath": "/usr/bin/gcc",

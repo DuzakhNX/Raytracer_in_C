@@ -19,6 +19,7 @@ namespace Primitive
     {
     public:
         double rayon;
+        Sphere() {};
         Sphere(Vector, double);
         ~Sphere() = default;
         bool collideWith(std::shared_ptr<Vector>, std::shared_ptr<Point3d> hitPos);
