@@ -16,7 +16,7 @@ Cylinder::Cylinder(Vector vector, double rayon, double height) : rayon(rayon), h
     transform.direction = vector.direction;
 }
 
-Point3d *Cylinder::collideWith(std::shared_ptr<Vector> vector)
+bool Cylinder::collideWith(std::shared_ptr<Vector> vector, std::shared_ptr<Point3d> hitPos)
 {
     Point3d vectorPos = vector->origine;
     Point3d vectorAxis = vector->direction;
@@ -28,7 +28,7 @@ Point3d *Cylinder::collideWith(std::shared_ptr<Vector> vector)
     double discriminant = b * b - 4.0 * a * c;
 
     if (discriminant < 0) {
-        return NULL;
+        return false;
     }
 
     double t1 = (-b - std::sqrt(discriminant)) / (2.0 * a);
@@ -41,16 +41,15 @@ Point3d *Cylinder::collideWith(std::shared_ptr<Vector> vector)
     double maxY = std::max(y1, y2);
 
     if (minY > height || maxY < 0) {
-        return NULL;
+        return false;
     }
 
     double t = (minY < 0) ? t2 : t1;
 
-    Point3d hitPos = vectorPos + vectorAxis * t;
-    vector->direction = hitPos;
+    *hitPos = vectorPos + vectorAxis * t;
     transform.normal.origine = transform.position;
-    transform.normal.direction = hitPos;
-    return &hitPos;
+    transform.normal.direction = *hitPos;
+    return true;
 }
 
 Vector Cylinder::getNormal()

@@ -22,7 +22,7 @@ namespace Primitive
         double height;
         Cylinder(Vector, double, double);
         ~Cylinder() = default;
-        Point3d *collideWith(std::shared_ptr<Vector>);
+        bool collideWith(std::shared_ptr<Vector>, std::shared_ptr<Point3d> hitPos);
         Vector getNormal();
 
     protected:

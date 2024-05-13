@@ -14,7 +14,7 @@ Sphere::Sphere(Vector vector, double rayon) : rayon(rayon)
     transform.direction = vector.direction;
 }
 
-Point3d *Sphere::collideWith(std::shared_ptr<Vector> vector, std::shared_ptr<Point3d> hitPos)
+bool Sphere::collideWith(std::shared_ptr<Vector> vector, std::shared_ptr<Point3d> hitPos)
 {
     Point3d vectorPos = vector->origine;
     Point3d vectorAxis = vector->direction;
@@ -25,17 +25,16 @@ Point3d *Sphere::collideWith(std::shared_ptr<Vector> vector, std::shared_ptr<Poi
     double discriminant = b * b - 4.00 * a * c;
 
     if (discriminant < 0) {
-        return NULL;
+        return false;
     }
     double t = (-b - std::sqrt(discriminant)) / (2.0 * a);
     if (t < 0) {
-        return NULL;
+        return false;
     }
     *hitPos = vectorPos + vectorAxis * t;
-    vector->origine = *hitPos;
     transform.normal.origine = transform.position;
     transform.normal.direction = *hitPos;
-    return hitPos.get();
+    return true;
 }
 
 Vector Sphere::getNormal()

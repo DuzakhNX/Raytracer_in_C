@@ -14,7 +14,7 @@ Primitive::Cone::Cone(Vector vector, double rayon, double height) : rayon(rayon)
     transform.direction = vector.direction;
 }
 
-bool Primitive::Cone::hitBase(std::shared_ptr<Vector> vector)
+bool Primitive::Cone::hitBase(std::shared_ptr<Vector> vector, std::shared_ptr<Point3d> hitPos)
 {
     Point3d cen = vector->origine;
     Point3d dire = vector->direction;
@@ -31,17 +31,16 @@ bool Primitive::Cone::hitBase(std::shared_ptr<Vector> vector)
     {
         return false;
     }
-    Point3d hitPos = cen + dire * t;
+    *hitPos = cen + dire * t;
     bool check = dot(dire, diskNormal) < 0;
-    if (check && hitPos.x * hitPos.x + hitPos.y * hitPos.y <= rayon * rayon)
+    if (check && hitPos->x * hitPos->x + hitPos->y * hitPos->y <= rayon * rayon)
     {
-        vector->direction = hitPos;
         return true;
     }
     return false;
 }
 
-Point3d *Primitive::Cone::collideWith(std::shared_ptr<Vector> vector, std::shared_ptr<Point3d> hitPos)
+bool Primitive::Cone::collideWith(std::shared_ptr<Vector> vector, std::shared_ptr<Point3d> hitPos)
 {
     Point3d cen = vector->origine;
     Point3d dire = vector->direction;
@@ -53,20 +52,19 @@ Point3d *Primitive::Cone::collideWith(std::shared_ptr<Vector> vector, std::share
 
     if (discriminant < 0)
     {
-        return NULL;
+        return false;
     }
     double t1 = (-b - std::sqrt(discriminant)) / (2.0 * a);
     *hitPos = cen + vector->direction * t1;
     if (hitPos->z >= transform.position.z && hitPos->z <= transform.position.z + height)
     {
-        if (hitBase(vector))
+        if (hitBase(vector, hitPos))
         {
-            return hitPos.get();
+            return true;
         }
-        //vector->origine = hitPos;
-        return hitPos.get();
+        return true;
     }
-    return NULL;
+    return false;
 }
 
 Vector Primitive::Cone::getNormal()

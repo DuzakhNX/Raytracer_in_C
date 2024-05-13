@@ -47,7 +47,7 @@ Primitive::Plan::Plan(Vector vector)
     transform.normal.direction = unit_vector(transform.normal.direction);
 }
 
-Point3d *Primitive::Plan::collideWith(std::shared_ptr<Vector> vector, std::shared_ptr<Point3d> hitPos)
+bool Primitive::Plan::collideWith(std::shared_ptr<Vector> vector, std::shared_ptr<Point3d> hitPos)
 {
     Point3d cen = vector->origine;
     Vector3d dire = vector->direction;
@@ -55,22 +55,21 @@ Point3d *Primitive::Plan::collideWith(std::shared_ptr<Vector> vector, std::share
 
     if (produit == 0)
     {
-        return NULL;
+        return false;
     }
     double t = (dot(transform.normal.direction, transform.position - cen)) / produit;
     if (t < 0)
     {
-        return NULL;
+        return false;
     }
     *hitPos = cen + dire * t;
     Point3d localHitPos = *hitPos - transform.position;
     Point3d pointHitRot = rotatePoint(localHitPos, -transform.direction.x, -transform.direction.y, -transform.direction.z);
     if (pointHitRot.x <= 40 && pointHitRot.x >= -40 && pointHitRot.y <= 40 && pointHitRot.y >= -40)
     {
-        vector->direction = *hitPos;
-        return hitPos.get();
+        return true;
     }
-    return NULL;
+    return false;
 }
 
 Vector Primitive::Plan::getNormal()

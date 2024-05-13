@@ -21,7 +21,7 @@ namespace Primitive
         double rayon;
         Sphere(Vector, double);
         ~Sphere() = default;
-        Point3d *collideWith(std::shared_ptr<Vector>, std::shared_ptr<Point3d> hitPos);
+        bool collideWith(std::shared_ptr<Vector>, std::shared_ptr<Point3d> hitPos);
         Vector getNormal();
 
     protected:
