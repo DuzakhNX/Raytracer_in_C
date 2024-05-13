@@ -13,6 +13,7 @@
 #include <ILightBuilder.hpp>
 #include <ILight.hpp>
 #include <IParser.hpp>
+#include <Point3d.hpp>
 
 namespace Light
 {

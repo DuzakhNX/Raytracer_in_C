@@ -11,6 +11,8 @@
 #include <vector>
 #include <any>
 #include <map>
+#include <IMaterial.hpp>
+#include <IPrimitive.hpp>
 
 namespace Primitive
 {
