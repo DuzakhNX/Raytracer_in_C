@@ -20,6 +20,8 @@ void Light::LightDirector::buildLight(Parser::IParser *parser)
 {
     std::cout << "Building Light: START" << std::endl;
     (*m_builder.get())->setPosition(parser->getPosition("position"));
+    (*m_builder.get())->setLuminosity(parser->getDouble("luminosity"));
+    (*m_builder.get())->setMaterial(parser->getMaterial("material"));
     std::cout << "Building Light: DONE" << std::endl;
 }
 

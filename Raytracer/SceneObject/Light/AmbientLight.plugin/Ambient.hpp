@@ -8,6 +8,7 @@
 #ifndef AMBIENT_LIGHT_H
 #define AMBIENT_LIGHT_H
 #include <ILight.hpp>
+#include <Color.hpp>
 
 namespace Light
 {
@@ -16,10 +17,12 @@ namespace Light
     public:
         Ambient();
         ~Ambient() {};
+        Material::Color getEffect(double dist) override;
+        bool collideWith(std::shared_ptr<Math::Vector>, std::shared_ptr<Math::Point3d>) override;
 
     protected:
     private:
-    };
+    };;
 }
 
 #endif /* !AMBIENT_LIGHT_H */

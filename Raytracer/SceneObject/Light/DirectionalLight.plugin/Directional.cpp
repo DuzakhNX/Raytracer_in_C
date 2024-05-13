@@ -7,8 +7,18 @@
 
 #include <Directional.hpp>
 
-using namespace Light;
-
-Directional::Directional()
+Light::Directional::Directional()
 {
+}
+
+Material::Color Light::Directional::getEffect(double dist)
+{
+    Material::Color emitted_color = material->getPointColor({0, 0, 0});
+    Material::Color emitted_light = luminosity * emitted_color;
+    return (1 / dist) * emitted_light;
+}
+
+bool collideWith(std::shared_ptr<Math::Vector>, std::shared_ptr<Math::Point3d>)
+{
+    return false;
 }

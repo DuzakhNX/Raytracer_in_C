@@ -18,6 +18,8 @@ class ILightBuilder {
     public:
         virtual ~ILightBuilder() {};
         virtual void setPosition(Math::Point3d pos) = 0;
+        virtual void setLuminosity(double luminosity) = 0;
+        virtual void setMaterial(Material::IMaterial *material) = 0;
         virtual Light::ILight *getLight() = 0;
 
     protected:

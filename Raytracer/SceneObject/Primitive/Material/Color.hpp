@@ -7,8 +7,6 @@
 
 #ifndef COLOR_H
 #define COLOR_H
-#include <IMaterial.hpp>
-#include <Point3d.hpp>
 #include <SFML/Graphics.hpp>
 
 namespace Material
@@ -17,13 +15,15 @@ class Color {
 private:
     /* data */
 public:
-    Color(/* args */);
-    ~Color();
-    double r = 0;
-    double g = 0;
-    double b = 0;
-    double a = 0;
-
+    Color(/* args */) {};
+    Color(double r, double g, double b, double a)
+    {
+        this->r = r;
+        this->g = g;
+        this->b = b;
+        this->a = a;
+    }
+    ~Color() {};
     void norm(sf::Color color)
     {
         r = color.r / 255;
@@ -39,7 +39,16 @@ public:
         color.a = a * 255;
     }
 
+    double r = 0;
+    double g = 0;
+    double b = 0;
+    double a = 0;
 };
+}
+
+inline Material::Color operator*(const double &a, const Material::Color &b)
+{
+    return Material::Color(b.r * a, b.g * a, b.b * a, b.a * a);
 }
 
 #endif

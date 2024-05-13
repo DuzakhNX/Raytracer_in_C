@@ -11,11 +11,12 @@
 
 namespace Light
 {
-    class Directional : public ILight
-    {
+    class Directional : public ILight {
     public:
         Directional();
         ~Directional() {};
+        Material::Color getEffect(double dist) override;
+        bool collideWith(std::shared_ptr<Math::Vector>, std::shared_ptr<Math::Point3d>) override;
 
     protected:
     private:

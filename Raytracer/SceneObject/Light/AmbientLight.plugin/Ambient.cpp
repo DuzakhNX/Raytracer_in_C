@@ -7,8 +7,19 @@
 
 #include "Ambient.hpp"
 
-using namespace Light;
-
-Ambient::Ambient()
+Light::Ambient::Ambient()
 {
+}
+
+Material::Color Light::Ambient::getEffect(double dist)
+{
+    dist++;
+    Material::Color emitted_color = material->getPointColor({0, 0, 0});
+    Material::Color emitted_light = luminosity * emitted_color;
+    return emitted_light;
+}
+
+bool collideWith(std::shared_ptr<Math::Vector>, std::shared_ptr<Math::Point3d>)
+{
+    return true;
 }

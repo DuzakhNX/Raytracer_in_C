@@ -29,6 +29,7 @@ Material::FlatColor::FlatColor(short r, short g, short b, short a)
 
 Material::Color Material::FlatColor::getPointColor(Math::Point3d point)
 {
+    point = 0;
     return color;
 }
 
