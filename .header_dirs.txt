@@ -3,7 +3,6 @@
 -IRaytracer/Math.plugin
 -IRaytracer/Parser
 -IRaytracer/Parser/libconfigxx.plugin
--IRaytracer/SceneObject/Camera/BetaCamera.plugin
 -IRaytracer/SceneObject/Camera/CameraFactory.plugin
 -IRaytracer/SceneObject/Camera/DefCamera.plugin
 -IRaytracer/SceneObject/Camera/Ray

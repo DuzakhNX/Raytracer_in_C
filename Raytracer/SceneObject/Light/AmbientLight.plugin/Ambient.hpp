@@ -9,6 +9,8 @@
 #define AMBIENT_LIGHT_H
 #include <ILight.hpp>
 #include <Color.hpp>
+#include <Point3d.hpp>
+#include <Vector.hpp>
 
 namespace Light
 {
@@ -18,7 +20,25 @@ namespace Light
         Ambient();
         ~Ambient() {};
         Material::Color getEffect(double dist) override;
-        bool collideWith(std::shared_ptr<Math::Point3d>, std::shared_ptr<Math::Point3d>) override;
+        bool illuminates(std::shared_ptr<Math::Point3d>, std::shared_ptr<Math::Point3d>) override;
+        // Camera methods
+        void setupRays(sf::Image &_viewport, sf::Vector2u _dim) override
+        {
+            return ;
+        }
+        void renderScene(std::map<std::string, std::shared_ptr<Raytracer::ISceneObject*>> m_hierarchy) override
+        {
+            return ;
+        }
+        // Primitives methods
+        bool collideWith(std::shared_ptr<Math::Vector>, std::shared_ptr<Math::Point3d>) override
+        {
+            return false;
+        }
+        Math::Vector getNormal() override
+        {
+            return Math::Vector();
+        }
 
     protected:
     private:

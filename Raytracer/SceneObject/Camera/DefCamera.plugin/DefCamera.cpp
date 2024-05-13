@@ -50,6 +50,14 @@ void Camera::DefCamera::setupRays(sf::Image &_viewport, sf::Vector2u _dim)
     }
 }
 
+void Camera::DefCamera::renderScene
+    (std::map<std::string, std::shared_ptr<Raytracer::ISceneObject*>> m_hierarchy)
+{
+    for (Ray curRay : ray) {
+        curRay.update(m_hierarchy);
+    }
+}
+
 Camera::DefCamera::~DefCamera()
 {
 }

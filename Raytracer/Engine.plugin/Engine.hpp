@@ -16,6 +16,7 @@
 #include <memory>
 #include <SFML/Graphics.hpp>
 #include <SFML/System.hpp>
+#include <ICamera.hpp>
 
 namespace Raytracer
 {

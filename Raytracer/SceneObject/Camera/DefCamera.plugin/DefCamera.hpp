@@ -12,6 +12,7 @@
 #include <SFML/Graphics.hpp>
 #include <Ray.hpp>
 #include <Vector3d.hpp>
+#include <Color.hpp>
 
 namespace Camera
 {
@@ -21,6 +22,23 @@ class DefCamera : public Camera::ICamera {
         DefCamera(sf::Image _viewport, sf::Vector2u _dim);
         ~DefCamera();
         void setupRays(sf::Image &_viewport, sf::Vector2u _dim) override;
+        void renderScene(std::map<std::string, std::shared_ptr<Raytracer::ISceneObject*>> m_hierarchy) override;
+        bool collideWith(std::shared_ptr<Math::Vector>, std::shared_ptr<Math::Point3d>) override
+        {
+            return false;
+        }
+        Math::Vector getNormal() override
+        {
+            return Math::Vector(transform.position, transform.direction);
+        }
+        Material::Color getEffect(double dist) override
+        {
+            return Material::Color(1, 1, 1, 1);
+        }
+        bool illuminates(std::shared_ptr<Math::Point3d>, std::shared_ptr<Math::Point3d>) override
+        {
+            return false;
+        }
 
     protected:
     private:

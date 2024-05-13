@@ -11,6 +11,8 @@
 #include <Vector.hpp>
 #include <Vector3d.hpp>
 #include <SFML/Graphics.hpp>
+#include <Color.hpp>
+#include <IMaterial.hpp>
 
 namespace Raytracer
 {
@@ -30,11 +32,15 @@ class ISceneObject {
         virtual ~ISceneObject() {};
         Transform transform;
         std::string soType;
-        virtual void setupCamera(sf::Image &viewport) = 0;
+        // Camera methods
+        virtual void setupRays(sf::Image &_viewport, sf::Vector2u _dim) = 0;
         virtual void renderScene(std::map<std::string, std::shared_ptr<Raytracer::ISceneObject*>> m_hierarchy) = 0;
-        virtual bool primitiveCollision(Math::Vector photon_dir,
-                                        std::shared_ptr<Math::Point3d> hitPos) = 0;
+        // Primitives methods
         virtual bool collideWith(std::shared_ptr<Math::Vector>, std::shared_ptr<Math::Point3d>) = 0;
+        virtual Math::Vector getNormal() = 0;
+        // Light methods
+        virtual Material::Color getEffect(double dist) = 0;
+        virtual bool illuminates(std::shared_ptr<Math::Point3d>, std::shared_ptr<Math::Point3d>) = 0;
 
     protected:
     private:

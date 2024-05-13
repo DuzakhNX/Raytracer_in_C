@@ -20,7 +20,6 @@ namespace Light
 class ILight : public Raytracer::ISceneObject {
     public:
         virtual ~ILight(){};
-        virtual Material::Color getEffect(double dist) = 0;
     
         double luminosity;
         Material::IMaterial *material;

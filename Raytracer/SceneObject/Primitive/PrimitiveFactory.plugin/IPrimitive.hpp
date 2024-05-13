@@ -18,14 +18,7 @@ namespace Primitive
 class IPrimitive : public Raytracer::ISceneObject {
     public:
         virtual ~IPrimitive() {};
-        //Raytracer::Material material;
-        virtual Point3d *collideWith(std::shared_ptr<Vector>, std::shared_ptr<Point3d>) = 0;
-        virtual Vector getNormal() = 0;
-        bool primitiveCollision(Math::Vector photon_dir, std::shared_ptr<Math::Point3d> hitPos)
-        {
-            std::shared_ptr<Vector> phdir_ptr(&photon_dir);
-            return (collideWith(phdir_ptr, hitPos) ? true : false);
-        }
+        Material::IMaterial *material;
 
     protected:
     private:

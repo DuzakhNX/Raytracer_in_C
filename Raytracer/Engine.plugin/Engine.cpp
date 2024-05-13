@@ -95,7 +95,7 @@ void Raytracer::Engine::initCamera()
         so = (*elem.second.get());
         if (so->soType == "Camera") {
             std::cout << "setupCamera()" << std::endl;
-            so->setupCamera(viewport);
+            so->setupRays(viewport, viewport.getSize());
         }
     }
 }

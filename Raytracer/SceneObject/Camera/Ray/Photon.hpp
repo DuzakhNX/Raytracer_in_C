@@ -40,13 +40,14 @@ inline void Photon::collision(std::map<std::string, std::shared_ptr<Raytracer::I
     bool didHit;
     double newDist = 0;
     std::shared_ptr<Math::Point3d> hitPoint(new Math::Point3d());
+    std::shared_ptr<Math::Vector> photonDir(new Math::Vector(origin, direction));
 
     dist = INFINITY;
     hitSO = nullptr;
     for (auto curSO : sceneObjects) {
         so = (*curSO.second.get());
         if (so->soType == "Primitive") {
-            didHit = so->primitiveCollision(Math::Vector(origin, direction), hitPoint);
+            didHit = so->collideWith(photonDir, hitPoint);
             if (didHit && (newDist = (*hitPoint - origin).length()) < dist) {
                 dist = newDist;
                 hitSO = so;

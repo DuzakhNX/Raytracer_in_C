@@ -17,22 +17,6 @@ namespace Camera
 class ICamera : public Raytracer::ISceneObject {
     public:
         virtual ~ICamera() {};
-        virtual void setupRays(sf::Image &_viewport, sf::Vector2u _dim) = 0;
-        bool primitiveCollision(Math::Vector photon_dir,
-                                        std::shared_ptr<Math::Point3d> hitPos) override
-        {
-            return false;
-        }
-        void setupCamera(sf::Image &viewport) override
-        {
-            setupRays(viewport, viewport.getSize());
-        }
-        void renderScene(std::map<std::string, std::shared_ptr<Raytracer::ISceneObject*>> m_hierarchy) override
-        {
-            for (Ray curRay : ray) {
-                curRay.update(m_hierarchy);
-            }
-        }
 
         Math::Point3d dirVect;
         double focalDist = 1.0;
