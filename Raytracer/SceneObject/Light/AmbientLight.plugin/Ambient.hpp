@@ -18,11 +18,11 @@ namespace Light
         Ambient();
         ~Ambient() {};
         Material::Color getEffect(double dist) override;
-        bool collideWith(std::shared_ptr<Math::Vector>, std::shared_ptr<Math::Point3d>) override;
+        bool collideWith(std::shared_ptr<Math::Point3d>, std::shared_ptr<Math::Point3d>) override;
 
     protected:
     private:
-    };;
+    };
 }
 
 #endif /* !AMBIENT_LIGHT_H */

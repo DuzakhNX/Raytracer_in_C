@@ -19,7 +19,7 @@ Material::Color Light::Ambient::getEffect(double dist)
     return emitted_light;
 }
 
-bool collideWith(std::shared_ptr<Math::Vector>, std::shared_ptr<Math::Point3d>)
+bool Light::Ambient::collideWith(std::shared_ptr<Math::Vector>, std::shared_ptr<Math::Point3d>)
 {
     return true;
 }
