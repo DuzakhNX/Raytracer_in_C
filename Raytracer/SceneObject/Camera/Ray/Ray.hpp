@@ -23,12 +23,13 @@ class Ray {
         Math::Point3d screenPos;
         Material::Color color;
         std::vector<Pixel> pixel;
+        sf::Image* m_viewport;
         int max_photons = 2;
         void update(std::map<std::string, std::shared_ptr<Raytracer::ISceneObject*>> sceneObjects);
         void updateRayPixels();
         void setAngle(sf::IntRect cam_rect, double focalDist, double _fov);
         void setPixels(sf::Vector2u pixArea, int width, int height);
-        void setPixelsColor(sf::Image &_viewport, int w, int h);
+        void setPixelsColor(sf::Image *_viewport);
 
     protected:
     private:
@@ -51,8 +52,12 @@ inline void Ray::update(std::map<std::string, std::shared_ptr<Raytracer::ISceneO
     for (int i = 0; i < max_photons; i++) {
         Photon aphoton(origin, direction);
         aphoton.update(sceneObjects);
+        std::cout << aphoton.color << std::endl;
         color += aphoton.color;
     }
+    color /= max_photons;
+    updateRayPixels();
+    setPixelsColor(m_viewport);
     printf("\n");
 }
 
@@ -105,10 +110,10 @@ inline void Ray::setPixels(sf::Vector2u pixArea, int width, int height)
     }
 }
 
-inline void Ray::setPixelsColor(sf::Image &_viewport, int w, int h)
+inline void Ray::setPixelsColor(sf::Image *_viewport)
 {
     for (Pixel pix : pixel) {
-        _viewport.setPixel(pix.pos.x, pix.pos.y, pix.color);
+        _viewport->setPixel(pix.pos.x, pix.pos.y, pix.color);
     }
 }
 

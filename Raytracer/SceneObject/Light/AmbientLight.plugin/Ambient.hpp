@@ -45,7 +45,6 @@ namespace Light
         }
         Material::Color emissionColor() override
         {
-            printf("YEAH 0\n");
             return material->getPointColor({0, 0, 0});
         }
         Material::Color getPointColor(Math::Point3d point) override

@@ -27,7 +27,7 @@ class libconfigxx : public Parser::IParser {
         std::map<std::string, std::shared_ptr<Raytracer::ISceneObject*>> parseFile(
             std::string _path, Raytracer::IDlLoader *plugins) override;
         void parseConfig(const libconfig::Setting& parent, int _n);
-        void addSceneObject(const libconfig::Setting& parent);
+        void addSceneObject(const std::string plugin_name);
         std::string getPluginName() override;
         sf::Vector2u getDim2d(std::string _varname) override;
         Math::Point3d getPosition(std::string _varname) override;

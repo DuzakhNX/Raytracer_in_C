@@ -8,6 +8,7 @@
 #ifndef COLOR_H
 #define COLOR_H
 #include <SFML/Graphics.hpp>
+#include <iomanip>
 
 namespace Material
 {
@@ -50,7 +51,7 @@ public:
         this->r = _other;
         this->g = _other;
         this->b = _other;
-        this->a = 255;
+        this->a = 1;
         return *this;
     }
     Color &operator+=(const Color &_o)
@@ -69,11 +70,25 @@ public:
         a *= _o.a;
         return *this;
     }
+    Color &operator/=(const Color &_o)
+    {
+        r /= _o.r;
+        g /= _o.g;
+        b /= _o.b;
+        a /= _o.a;
+        return *this;
+    }
+
     double r = 0;
     double g = 0;
     double b = 0;
     double a = 255;
 };
+}
+
+inline std::ostream& operator<<(std::ostream& out, const Material::Color& color)
+{
+    return out << std::fixed << std::setprecision(2) << '(' << color.r << ',' << color.g << ',' << color.b << ',' << color.a << ')';
 }
 
 inline Material::Color operator*(const double &a, const Material::Color &b)

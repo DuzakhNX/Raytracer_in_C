@@ -48,12 +48,8 @@ inline Material::Color Photon::addAmbientLight(std::map<std::string, std::shared
         so_name = curSO.first;
         if (so->soType == "Light" && so_name.find("AmbientLight") != so_name.npos) {
             Material::Color emittedLight(0);
-            printf("AL 0\n");
             emittedLight = so->emissionColor() * so->emissionStrength();
-            printf("AL 1\n");
             incomingLight += emittedLight * rayColor;
-            printf("AL 2\n");
-            rayColor *= so->getPointColor({0, 0, 0});
         }
     }
     return incomingLight;
@@ -99,6 +95,7 @@ inline void Photon::update(std::map<std::string, std::shared_ptr<Raytracer::ISce
         }
     }
     color = incomingLight;
+    std::cout << color << std::endl;
 }
 
 #endif /* !PHOTON_H */
