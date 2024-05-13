@@ -39,6 +39,19 @@ namespace Light
         {
             return Math::Vector();
         }
+        double emissionStrength() override
+        {
+            return luminosity;
+        }
+        Material::Color emissionColor() override
+        {
+            printf("YEAH 0\n");
+            return material->getPointColor({0, 0, 0});
+        }
+        Material::Color getPointColor(Math::Point3d point) override
+        {
+            return material->getPointColor(point);
+        }
 
     protected:
     private:

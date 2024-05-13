@@ -44,7 +44,7 @@ void Camera::DefCamera::setupRays(sf::Image &_viewport, sf::Vector2u _dim)
                             (transform.position - Math::Point3d::backward).length(),
                              m_fov);
             new_ray.setPixels(pixArea, w, h);
-            new_ray.setPixelsColor(_viewport, w, h);
+            new_ray.setPixelsColor(_viewport, w, h);;;
             ray.push_back(new_ray);
         }
     }

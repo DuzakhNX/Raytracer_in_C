@@ -27,8 +27,9 @@ void Parser::libconfigxx::addSceneObject(const libconfig::Setting& parent)
                   m_plugins->getPluginSym(get_SOType() + "Factory", "get_Factory");
     soFactory = get_Factory();
     so_shared_ptr = soFactory->create(this, this->m_plugins);
+    std::string so_name_count = '(' + std::to_string(sceneObjects.count(parent.getName())) + ')';
     auto new_so = std::pair<std::string, std::shared_ptr<Raytracer::ISceneObject *>>
-    (parent.getName() + std::to_string(sceneObjects.size()), so_shared_ptr);
+    (parent.getName() + so_name_count, so_shared_ptr);
     sceneObjects.emplace(new_so);
     puts("");
 }
@@ -111,6 +112,7 @@ Material::IMaterial *Parser::libconfigxx::getMaterial(std::string _varname)
     libconfig::Setting& sett = cfg.lookup(settingpath + '.' + _varname);
     std::string materialType = sett["type"];
 
+    std::cout << materialType << std::endl;
     materialFactory = (Material::IMaterial *(*) (std::vector<std::any>))
                       m_plugins->getPluginSym(materialType, "get_MaterialFactory");
     std::vector<std::any> source_val;
@@ -120,8 +122,7 @@ Material::IMaterial *Parser::libconfigxx::getMaterial(std::string _varname)
         if (sett["source"][i].isNumber()) {
             nbr = sett["source"][i];
             source_val.push_back(nbr);
-        }
-        if (sett["source"][i].isScalar()) {
+        } else if (sett["source"][i].isScalar()) {
             str = sett["source"][i].c_str();
             source_val.push_back(str);
         }

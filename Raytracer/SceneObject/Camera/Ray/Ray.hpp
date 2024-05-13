@@ -21,7 +21,7 @@ class Ray {
         Math::Point3d origin;
         Math::Point3d direction;
         Math::Point3d screenPos;
-        sf::Color color;
+        Material::Color color;
         std::vector<Pixel> pixel;
         int max_photons = 2;
         void update(std::map<std::string, std::shared_ptr<Raytracer::ISceneObject*>> sceneObjects);
@@ -62,7 +62,9 @@ inline void Ray::updateRayPixels()
 
     nbr_of_pixels = pixel.size();
     for (int i = 0; i < nbr_of_pixels; i++) {
-        pixel[i].color = this->color;
+        sf::Color rayColor;
+        color.denorm(rayColor);
+        pixel[i].color = rayColor;
     }
 }
 
@@ -84,7 +86,6 @@ inline void Ray::setAngle(sf::IntRect cam_rect, double focalDist, double _fov)
 
     screenPos = pixel00_loc + (cam_rect.left * pixel_delta_u) + (cam_rect.top * pixel_delta_v);
     direction = screenPos - origin;
-    //std::cout << screenPos << ' ' << direction << ' ' << std::endl;
 }
 
 inline void Ray::setPixels(sf::Vector2u pixArea, int width, int height)

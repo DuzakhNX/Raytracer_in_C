@@ -39,6 +39,19 @@ class DefCamera : public Camera::ICamera {
         {
             return false;
         }
+        double emissionStrength() override
+        {
+            return 0;
+        }
+        Material::Color emissionColor() override
+        {
+            return Material::Color(1);
+        }
+        Material::Color getPointColor(Math::Point3d) override
+        {
+            return Material::Color(1);
+        }
+
 
     protected:
     private:

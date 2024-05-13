@@ -18,7 +18,7 @@ Material::Color Light::Directional::getEffect(double dist)
     return (1 / dist) * emitted_light;
 }
 
-bool collideWith(std::shared_ptr<Math::Vector>, std::shared_ptr<Math::Point3d>)
+bool Light::Directional::illuminates(std::shared_ptr<Math::Point3d>, std::shared_ptr<Math::Point3d>)
 {
     return false;
 }

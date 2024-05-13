@@ -38,9 +38,12 @@ class ISceneObject {
         // Primitives methods
         virtual bool collideWith(std::shared_ptr<Math::Vector>, std::shared_ptr<Math::Point3d>) = 0;
         virtual Math::Vector getNormal() = 0;
+        virtual Material::Color getPointColor(Math::Point3d) = 0;
         // Light methods
         virtual Material::Color getEffect(double dist) = 0;
         virtual bool illuminates(std::shared_ptr<Math::Point3d>, std::shared_ptr<Math::Point3d>) = 0;
+        virtual double emissionStrength() = 0;
+        virtual Material::Color emissionColor() = 0;
 
     protected:
     private:

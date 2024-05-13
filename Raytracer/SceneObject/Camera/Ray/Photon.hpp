@@ -11,6 +11,7 @@
 #include <SFML/System.hpp>
 #include <SFML/Graphics.hpp>
 #include <ISceneObject.hpp>
+#include <Color.hpp>
 
 class Photon {
     public:
@@ -23,16 +24,40 @@ class Photon {
         double randSeed;
         Math::Point3d origin;
         Math::Point3d direction;
-        sf::Color color;
+        Material::Color color;
         int max_bounce = 3;
         double dist = INFINITY;
         Raytracer::ISceneObject *hitSO;
         void update(std::map<std::string, std::shared_ptr<Raytracer::ISceneObject*>> sceneObjects);
         void collision(std::map<std::string, std::shared_ptr<Raytracer::ISceneObject*>> sceneObjects);
+        Material::Color addAmbientLight(std::map<std::string, std::shared_ptr<Raytracer::ISceneObject*>> sceneObjects);
 
     protected:
     private:
 };
+
+inline Material::Color Photon::addAmbientLight(std::map<std::string, std::shared_ptr<Raytracer::ISceneObject*>> sceneObjects)
+{
+    Raytracer::ISceneObject *so = nullptr;
+    std::string so_name;
+    Material::Color incomingLight(0);
+    Material::Color rayColor(1);
+
+    for (auto curSO : sceneObjects) {
+        so = (*curSO.second.get());
+        so_name = curSO.first;
+        if (so->soType == "Light" && so_name.find("AmbientLight") != so_name.npos) {
+            Material::Color emittedLight(0);
+            printf("AL 0\n");
+            emittedLight = so->emissionColor() * so->emissionStrength();
+            printf("AL 1\n");
+            incomingLight += emittedLight * rayColor;
+            printf("AL 2\n");
+            rayColor *= so->getPointColor({0, 0, 0});
+        }
+    }
+    return incomingLight;
+}
 
 inline void Photon::collision(std::map<std::string, std::shared_ptr<Raytracer::ISceneObject*>> sceneObjects)
 {
@@ -58,8 +83,9 @@ inline void Photon::collision(std::map<std::string, std::shared_ptr<Raytracer::I
 
 inline void Photon::update(std::map<std::string, std::shared_ptr<Raytracer::ISceneObject*>> sceneObjects)
 {
-    // incomingLight = 0;
-    // rayColor = 1;
+    Material::Color incomingLight(0);
+    Material::Color rayColor(1);
+
     for (int i = 0; i < max_bounce; i++) {
         collision(sceneObjects);
         if (hitSO) {
@@ -68,11 +94,11 @@ inline void Photon::update(std::map<std::string, std::shared_ptr<Raytracer::ISce
             //;
         } else {
             printf("Photon in void\n");
-            //addAmbientLight();
+            incomingLight += addAmbientLight(sceneObjects) * rayColor;
             break;
         }
     }
-    //return inComingLight;
+    color = incomingLight;
 }
 
 #endif /* !PHOTON_H */

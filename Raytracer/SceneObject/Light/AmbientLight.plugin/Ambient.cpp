@@ -23,3 +23,8 @@ bool Light::Ambient::illuminates(std::shared_ptr<Math::Point3d>, std::shared_ptr
 {
     return true;
 }
+
+extern "C" std::string get_SOType()
+{
+    return "Light";
+}

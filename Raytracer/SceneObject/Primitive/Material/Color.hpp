@@ -16,6 +16,13 @@ private:
     /* data */
 public:
     Color(/* args */) {};
+    Color(double _val)
+    {
+        this->r = _val;
+        this->g = _val;
+        this->b = _val;
+        this->a = _val;
+    }
     Color(double r, double g, double b, double a)
     {
         this->r = r;
@@ -38,17 +45,45 @@ public:
         color.b = b * 255;
         color.a = a * 255;
     }
-
+    Color& operator=(const double& _other)
+    {
+        this->r = _other;
+        this->g = _other;
+        this->b = _other;
+        this->a = 255;
+        return *this;
+    }
+    Color &operator+=(const Color &_o)
+    {
+        r += _o.r;
+        g += _o.g;
+        b += _o.b;
+        a += _o.a;
+        return *this;
+    }
+    Color &operator*=(const Color &_o)
+    {
+        r *= _o.r;
+        g *= _o.g;
+        b *= _o.b;
+        a *= _o.a;
+        return *this;
+    }
     double r = 0;
     double g = 0;
     double b = 0;
-    double a = 0;
+    double a = 255;
 };
 }
 
 inline Material::Color operator*(const double &a, const Material::Color &b)
 {
     return Material::Color(b.r * a, b.g * a, b.b * a, b.a * a);
+}
+
+inline Material::Color operator*(const Material::Color &a, const Material::Color &b)
+{
+    return Material::Color(b.r * a.r, b.g * a.g, b.b * a.b, b.a * a.a);
 }
 
 #endif
