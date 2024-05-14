@@ -19,7 +19,8 @@ Material::Color Light::Ambient::getEffect(double dist)
     return emitted_light;
 }
 
-bool Light::Ambient::illuminates(std::shared_ptr<Math::Point3d>, std::shared_ptr<Math::Point3d>)
+bool Light::Ambient::illuminates(std::shared_ptr<Math::Point3d>, std::pair<std::string, std::shared_ptr<Raytracer::ISceneObject*>>& _so,
+                                 std::map<std::string, std::shared_ptr<Raytracer::ISceneObject*>>&)
 {
     return true;
 }

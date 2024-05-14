@@ -44,6 +44,11 @@ namespace Primitive
         void setMaterial(Material::IMaterial *mat) final
         {
             sphere.material = mat;
+            sphere.emittedColor = mat;
+        }
+        void setLuminosity(double luminosity) final
+        {
+            sphere.luminosity = luminosity;
         }
         Primitive::IPrimitive *getPrimitive() final
         {
@@ -57,12 +62,4 @@ namespace Primitive
     private:
         Primitive::Sphere sphere;
     };
-}
-
-extern "C"
-{
-    Primitive::IPrimitiveBuilder *get_Builder()
-    {
-        return new Primitive::SphereBuilder;
-    }
 }

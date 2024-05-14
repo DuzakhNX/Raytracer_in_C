@@ -109,7 +109,24 @@ double Parser::libconfigxx::getDouble(std::string _varname)
 }
 std::map<std::string, std::any> Parser::libconfigxx::getParameter()
 {
-    return std::map<std::string, std::any>();
+    std::map<std::string, std::any> params;
+
+    libconfig::Setting& sett = cfg.lookup(settingpath.substr(0, settingpath.find_last_of('.') - 1));
+    std::cout << sett.getPath() << std::endl;
+    for (int i = 0; i < sett.getLength(); i++) {
+        std::pair<std::string, std::any> pair;
+        pair.first = sett[i].getName();
+        if (sett[i].isNumber()) {
+            double nbr;
+            nbr = sett[i];
+            pair.second = nbr;
+            params.insert(pair);
+        } else if (sett[i].isScalar()) {
+            pair.second = sett[i].c_str();
+            params.insert(pair);
+        }
+    }
+    return params;
 }
 
 Material::IMaterial *Parser::libconfigxx::getMaterial(std::string _varname)

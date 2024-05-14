@@ -20,7 +20,8 @@ namespace Light
         Ambient();
         ~Ambient() {};
         Material::Color getEffect(double dist) override;
-        bool illuminates(std::shared_ptr<Math::Point3d>, std::shared_ptr<Math::Point3d>) override;
+        bool illuminates(std::shared_ptr<Math::Point3d>, std::pair<std::string, std::shared_ptr<Raytracer::ISceneObject*>>& _so,
+                                 std::map<std::string, std::shared_ptr<Raytracer::ISceneObject*>>&) override;
         // Camera methods
         void setupRays(sf::Image &_viewport, sf::Vector2u _dim) override
         {

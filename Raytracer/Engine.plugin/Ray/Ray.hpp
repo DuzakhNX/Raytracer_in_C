@@ -52,7 +52,6 @@ inline void Ray::update(std::map<std::string, std::shared_ptr<Raytracer::ISceneO
     for (int i = 0; i < max_photons; i++) {
         Photon aphoton(origin, direction);
         aphoton.update(sceneObjects);
-        std::cout << aphoton.color << std::endl;
         color += aphoton.color;
     }
     color /= max_photons;

@@ -20,6 +20,7 @@ class IPrimitiveBuilder {
     public:
         virtual ~IPrimitiveBuilder() {};
         virtual void setPosition(Math::Point3d pos) = 0;
+        virtual void setLuminosity(double luminosity) = 0;
         virtual void setGeometry(std::map<std::string, std::any>) = 0;
         virtual void setMaterial(Material::IMaterial *) = 0;
         virtual Primitive::IPrimitive *getPrimitive() = 0;

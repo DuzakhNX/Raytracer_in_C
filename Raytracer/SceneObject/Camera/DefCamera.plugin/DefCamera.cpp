@@ -54,9 +54,15 @@ void Camera::DefCamera::setupRays(sf::Image &_viewport, sf::Vector2u _dim)
 void Camera::DefCamera::renderScene
     (std::map<std::string, std::shared_ptr<Raytracer::ISceneObject*>> m_hierarchy)
 {
+    size_t i = 0;
+    size_t ray_nbr = ray.size();
+
     for (Ray curRay : ray) {
         curRay.update(m_hierarchy);
+        i++;
+        std::clog << "Rays Left: " << ray_nbr - i << '\r' << std::flush;
     }
+    std::cout << std::endl;
 }
 
 Camera::DefCamera::~DefCamera()

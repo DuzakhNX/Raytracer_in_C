@@ -19,6 +19,8 @@ class IPrimitive : public Raytracer::ISceneObject {
     public:
         virtual ~IPrimitive() {};
         Material::IMaterial *material;
+        Material::IMaterial *emittedColor;
+        double luminosity = 0;
 
     protected:
     private:

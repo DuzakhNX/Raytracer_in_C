@@ -35,7 +35,8 @@ class DefCamera : public Camera::ICamera {
         {
             return Material::Color(1, 1, 1, 1);
         }
-        bool illuminates(std::shared_ptr<Math::Point3d>, std::shared_ptr<Math::Point3d>) override
+        bool illuminates(std::shared_ptr<Math::Point3d>, std::pair<std::string, std::shared_ptr<Raytracer::ISceneObject*>>& _so,
+                                 std::map<std::string, std::shared_ptr<Raytracer::ISceneObject*>>&) override
         {
             return false;
         }

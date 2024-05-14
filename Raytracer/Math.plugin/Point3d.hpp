@@ -32,6 +32,12 @@ public:
         this->y = y;
         this->z = z;
     }
+    Point3d(double _d)
+    {
+        this->x = _d;
+        this->y = _d;
+        this->z = _d;
+    }
     ~Point3d() {};
 
     Math::Point3d &operator=(const Math::Point3d& _other)

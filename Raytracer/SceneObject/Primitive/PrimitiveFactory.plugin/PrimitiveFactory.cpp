@@ -24,6 +24,7 @@ Primitive::PrimitiveFactory::create(Parser::IParser *parser, Raytracer::IDlLoade
     std::shared_ptr<Primitive::IPrimitiveBuilder *> builder;
     Primitive::IPrimitiveBuilder *(*get_Builder)() = nullptr;
 
+    std::cout << parser->getPluginName() << std::endl;
     get_Builder = (Primitive::IPrimitiveBuilder * (*)())
                       plugins->getPluginSym(parser->getPluginName(), "get_Builder");
     builder = std::make_shared<Primitive::IPrimitiveBuilder *>(get_Builder());

@@ -41,7 +41,8 @@ class ISceneObject {
         virtual Material::Color getPointColor(Math::Point3d) = 0;
         // Light methods
         virtual Material::Color getEffect(double dist) = 0;
-        virtual bool illuminates(std::shared_ptr<Math::Point3d>, std::shared_ptr<Math::Point3d>) = 0;
+        virtual bool illuminates(std::shared_ptr<Math::Point3d>, std::pair<std::string, std::shared_ptr<Raytracer::ISceneObject*>>& _so,
+                                 std::map<std::string, std::shared_ptr<Raytracer::ISceneObject*>>&) = 0;
         virtual double emissionStrength() = 0;
         virtual Material::Color emissionColor() = 0;
 

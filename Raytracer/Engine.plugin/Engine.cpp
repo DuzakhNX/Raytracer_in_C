@@ -34,14 +34,7 @@ Raytracer::Engine::Engine(char *_configfile_path)
     m_plugins.loadPlugins("./plugins", Raytracer::Dl_e::DL_RECURSIV);
     m_fileParser = std::make_shared<Parser::IParser*>(loadParser("libconfigxx"));
     viewport.create(500, 281);
-    window.create(sf::VideoMode(viewport.getSize().x, viewport.getSize().y),
-                  "Raytracer",
-                  sf::Style::Close,
-                  sf::ContextSettings(sf::ContextSettings::Default));
-    auto desktop = sf::VideoMode::getDesktopMode();
-    window.setPosition({(int)desktop.width / 2 - (int)(window.getSize().x) / 2,
-                        (int)desktop.height / 2 - (int)(window.getSize().y) / 2});
-    window.setFramerateLimit(30);
+
 }
 
 void Raytracer::Engine::run()
@@ -55,6 +48,14 @@ void Raytracer::Engine::run()
     if (camera) {
         camera->renderScene(m_hierarchy);
     }
+    window.create(sf::VideoMode(viewport.getSize().x, viewport.getSize().y),
+                  "Raytracer",
+                  sf::Style::Close,
+                  sf::ContextSettings(sf::ContextSettings::Default));
+    auto desktop = sf::VideoMode::getDesktopMode();
+    window.setPosition({(int)desktop.width / 2 - (int)(viewport.getSize().x) / 2,
+                        (int)desktop.height / 2 - (int)(viewport.getSize().y) / 2});
+    window.setFramerateLimit(30);
     while (running) {
         if (window.isOpen()) {
             while (window.pollEvent(event)) {
