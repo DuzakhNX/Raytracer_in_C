@@ -29,6 +29,7 @@ class Engine {
         Parser::IParser *loadParser(std::string _plugin_name);
         void initCamera();
         ISceneObject *findSO(std::string soType);
+        void outputRenderedScene(std::string filePath);
 
     protected:
         Raytracer::DlLoader m_plugins;
