@@ -24,13 +24,6 @@ namespace Primitive
         {
             double x = 0, y = 0, z = 0, ray = 0;
         }
-        Primitive::IPrimitive *getPrimitive() final
-        {
-            Primitive::Plan *ptr = nullptr;
-
-            ptr = new Plan(plan);
-            return ptr;
-        }
         void setMaterial(Material::IMaterial *mat) final
         {
             plan.material = mat;
@@ -52,12 +45,4 @@ namespace Primitive
     private:
         Primitive::Plan plan;
     };
-}
-
-extern "C"
-{
-    Primitive::IPrimitiveBuilder *get_Builder()
-    {
-        return new Primitive::PlanBuilder;
-    }
 }

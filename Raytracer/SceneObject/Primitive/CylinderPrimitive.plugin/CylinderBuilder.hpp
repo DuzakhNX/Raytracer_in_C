@@ -57,11 +57,3 @@ namespace Primitive
         Primitive::Cylinder cylinder;
     };
 }
-
-extern "C"
-{
-    Primitive::IPrimitiveBuilder *get_Builder()
-    {
-        return new Primitive::CylinderBuilder;
-    }
-}

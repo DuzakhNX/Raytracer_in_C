@@ -47,7 +47,7 @@ namespace Primitive
         {
             Material::Color emitted_color = emissionColor();
             std::cout << "getEffect: " << emitted_color << std::endl;
-            Material::Color emitted_light = ((rayon / dist) * luminosity) * emitted_color;
+            Material::Color emitted_light;// = ((rayon / dist) * luminosity) * emitted_color;
             return emitted_light;
         }
         bool illuminates(std::shared_ptr<Math::Point3d> pho_o, std::pair<std::string, std::shared_ptr<Raytracer::ISceneObject *>> &_so,
