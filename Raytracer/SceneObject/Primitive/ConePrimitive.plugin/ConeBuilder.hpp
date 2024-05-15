@@ -45,6 +45,22 @@ namespace Primitive
             ptr = new Cone(cone);
             return ptr;
         }
+        void setMaterial(Material::IMaterial *mat) final
+        {
+            cone.material = mat;
+            cone.emittedColor = mat;
+        }
+        void setLuminosity(double luminosity) final
+        {
+            cone.luminosity = luminosity;
+        }
+        Primitive::IPrimitive *getPrimitive() final
+        {
+            Primitive::Cone *ptr = nullptr;
+
+            ptr = new Cone(cone);
+            return ptr;
+        }
 
     protected:
     private:

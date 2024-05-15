@@ -56,3 +56,8 @@ Vector Cylinder::getNormal()
 {
     return transform.normal;
 }
+
+extern "C" std::string get_SOType()
+{
+    return "Cylinder";
+}

@@ -77,3 +77,8 @@ Vector Primitive::Cone::getNormal()
     transform.normal.direction = normal;
     return transform.normal;
 }
+
+extern "C" std::string get_SOType()
+{
+    return "Cone";
+}

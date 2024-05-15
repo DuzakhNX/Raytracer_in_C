@@ -37,6 +37,11 @@ namespace Primitive
         void setMaterial(Material::IMaterial *mat) final
         {
             cylinder.material = mat;
+            cylinder.emittedColor = mat;
+        }
+        void setLuminosity(double luminosity) final
+        {
+            cylinder.luminosity = luminosity;
         }
         Primitive::IPrimitive *getPrimitive() final
         {
@@ -45,6 +50,7 @@ namespace Primitive
             ptr = new Cylinder(cylinder);
             return ptr;
         }
+
 
     protected:
     private:

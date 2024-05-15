@@ -76,3 +76,8 @@ Vector Primitive::Plan::getNormal()
 {
     return transform.normal;
 }
+
+extern "C" std::string get_SOType()
+{
+    return "Plan";
+}
