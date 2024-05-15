@@ -67,6 +67,14 @@ public:
         this->a = 1;
         return *this;
     }
+    Color& operator=(const Math::Point3d& _other)
+    {
+        this->r = _other.x;
+        this->g = _other.y;
+        this->b = _other.z;
+        this->a = 1;
+        return *this;
+    }
     Color &operator+=(const Color &_o)
     {
         r += _o.r;

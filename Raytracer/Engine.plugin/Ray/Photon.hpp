@@ -94,49 +94,7 @@ inline Material::Color Photon::addAmbientLight(std::map<std::string, std::shared
 
 inline Material::Color Photon::illumination(std::map<std::string, std::shared_ptr<Raytracer::ISceneObject*>> sceneObjects)
 {
-    std::pair<std::string, std::shared_ptr<Raytracer::ISceneObject*>> _so;
-    Material::Color incomingLight(0);
-    Material::Color rayColor(1);
-    int i = 0;
-
-    for (auto it = sceneObjects.begin(); it != sceneObjects.end(); it++) {
-        _so = *it;
-        if ((*_so.second)->soType != "Primitive") {
-            continue;
-        }
-        printf("illuloop: %d\n", i++);
-        Math::Point3d pho_to_light((*_so.second)->transform.position - origin);
-            std::cout << "pho_light: " << pho_to_light.normalize() << " | " << hitSO->getNormal(hitPoint).direction << std::endl;
-
-        double light_effect = dot(pho_to_light.normalize(), hitSO->getNormal(hitPoint).direction);
-        if (0 <= light_effect && light_effect < 1) {
-            light_effect = 0;
-        }
-        if (light_effect > 0 && hitSO->emissionStrength() <= 0) {
-            Material::Color emittedLight(0);
-            printf("illuminated PR\n");
-            std::cout << light_effect << " " << hitSO->getPointColor(0) << std::endl;
-            emittedLight = (*_so.second)->getEffect(((*_so.second)->transform.position - origin).normalize().length());
-            incomingLight += (emittedLight * hitSO->getSmoothness()) * light_effect;
-            incomingLight = incomingLight.normalize() * light_effect;
-            std::cout << incomingLight << std::endl;
-        }
-        if (light_effect < 0 && hitSO->emissionStrength() <= 0) {
-            printf("Shadowed PR\n");
-            light_effect = 0;
-            Material::Color emittedLight(0);
-            emittedLight = (*_so.second)->getEffect(((*_so.second)->transform.position - origin).normalize().length());
-        }
-        if (light_effect <= 0 && hitSO == *_so.second.get() && hitSO->emissionStrength() > 0) {
-            printf("illuminated LG\n");
-            light_effect = 1;
-            Material::Color emittedLight(0);
-            emittedLight = (*_so.second)->getEffect(((*_so.second)->transform.position - origin).normalize().length());
-            incomingLight += (emittedLight * hitSO->getSmoothness()).normalize() * light_effect;
-            incomingLight = incomingLight.normalize();
-        }
-    }
-    return incomingLight;
+    return Material::Color();
 }
 
 inline void Photon::update(std::map<std::string, std::shared_ptr<Raytracer::ISceneObject*>> sceneObjects)
@@ -146,15 +104,14 @@ inline void Photon::update(std::map<std::string, std::shared_ptr<Raytracer::ISce
     for (int i = 0; i < max_bounce; i++) {
         hitPoint = collision(sceneObjects);
         if (hitSO) {
-            printf("Photon Collided:\n");
-            origin = hitPoint;
-            Material::Color emittedLight(0);
-            emittedLight = illumination(sceneObjects);
-            std::cout << "EM: " << emittedLight << std::endl;
-            rayColor *= emittedLight;
+            rayColor = hitPoint.normalize();
+            rayColor = (Material::Color){(double)(rayColor.r > 0 ? rayColor.r : 0),
+                                         (double)(rayColor.g > 0 ? rayColor.g : 0),
+                                         (double)(rayColor.b > 0 ? rayColor.b : 0), 1};
+            std::cout << rayColor << std::endl;
+            rayColor = hitSO->getPointColor(0);
             break;
         } else {
-            printf("Photon in void:\n");
             rayColor *= addAmbientLight(sceneObjects);
             break;
         }

@@ -162,4 +162,16 @@ inline Math::Point3d unit_vector(const Math::Point3d &u)
     return u / u.length();
 }
 
+inline bool operator<(const Math::Point3d &u, const Math::Point3d &v)
+{
+    return (u.x < v.x) &&
+           (u.y < v.x) &&
+           (u.x < v.x);
+}
+
+inline bool operator>(const Math::Point3d &u, const Math::Point3d &v)
+{
+    return false;
+}
+
 #endif /* !POINT3D_H */
