@@ -106,8 +106,13 @@ inline Material::Color Photon::illumination(std::map<std::string, std::shared_pt
         }
         printf("illuloop: %d\n", i++);
         Math::Point3d pho_to_light((*_so.second)->transform.position - origin);
+            std::cout << "pho_light: " << pho_to_light.normalize() << " | " << hitSO->getNormal(hitPoint).direction << std::endl;
+
         double light_effect = dot(pho_to_light.normalize(), hitSO->getNormal(hitPoint).direction);
-        if (light_effect >= 0 && hitSO->emissionStrength() <= 0) {
+        if (0 <= light_effect && light_effect < 1) {
+            light_effect = 0;
+        }
+        if (light_effect > 0 && hitSO->emissionStrength() <= 0) {
             Material::Color emittedLight(0);
             printf("illuminated PR\n");
             std::cout << light_effect << " " << hitSO->getPointColor(0) << std::endl;
@@ -116,19 +121,19 @@ inline Material::Color Photon::illumination(std::map<std::string, std::shared_pt
             incomingLight = incomingLight.normalize() * light_effect;
             std::cout << incomingLight << std::endl;
         }
-        if (light_effect < 0 && hitSO == *_so.second.get() && hitSO->emissionStrength() > 0) {
+        if (light_effect < 0 && hitSO->emissionStrength() <= 0) {
+            printf("Shadowed PR\n");
+            light_effect = 0;
+            Material::Color emittedLight(0);
+            emittedLight = (*_so.second)->getEffect(((*_so.second)->transform.position - origin).normalize().length());
+        }
+        if (light_effect <= 0 && hitSO == *_so.second.get() && hitSO->emissionStrength() > 0) {
             printf("illuminated LG\n");
             light_effect = 1;
             Material::Color emittedLight(0);
             emittedLight = (*_so.second)->getEffect(((*_so.second)->transform.position - origin).normalize().length());
             incomingLight += (emittedLight * hitSO->getSmoothness()).normalize() * light_effect;
-        }
-        if (light_effect < 0 && (*_so.second)->emissionStrength() <= 0) {
-            printf("Shadowed PR\n");
-            light_effect = 0;
-            Material::Color emittedLight(0);
-            emittedLight = (*_so.second)->getEffect(((*_so.second)->transform.position - origin).normalize().length());
-            incomingLight *= 0;
+            incomingLight = incomingLight.normalize();
         }
     }
     return incomingLight;

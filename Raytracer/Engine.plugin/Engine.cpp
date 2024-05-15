@@ -51,6 +51,7 @@ void Raytracer::Engine::run()
     if (camera)
     {
         camera->renderScene(m_hierarchy);
+        outputRenderedScene("./screenshots/test.ppm");
     }
     window.create(sf::VideoMode(viewport.getSize().x, viewport.getSize().y),
                   "Raytracer",
@@ -128,16 +129,16 @@ void Raytracer::Engine::outputRenderedScene(std::string filename)
         throw std::runtime_error("FailEd to open viewport image");
     }
     buf += "P3\n";
-    buf += viewport.getSize().x;
+    buf += std::to_string(viewport.getSize().x);
     buf += " ";
-    buf += viewport.getSize().y;
+    buf += std::to_string(viewport.getSize().y);
     buf += "\n255\n";
     for (int y = 0; y < viewport.getSize().y; y++)
     {
         for (int x = 0; x < viewport.getSize().x; x++)
         {
             sf::Color pixel = viewport.getPixel(x, y);
-            buf += static_cast<char>(pixel.r) + ' ' + static_cast<char>(pixel.g) + ' ' + static_cast<char>(pixel.b) + '\n';
+            buf += std::to_string(pixel.r) + ' ' + std::to_string(pixel.g) + ' ' + std::to_string(pixel.b) + '\n';
         }
     }
     file.write(buf.c_str(), buf.size());

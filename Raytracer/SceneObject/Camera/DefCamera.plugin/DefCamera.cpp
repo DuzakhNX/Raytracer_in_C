@@ -25,7 +25,7 @@ void Camera::DefCamera::setupRays(sf::Image &_viewport, sf::Vector2u _dim)
     dirVect = {1,0,0};
     if (pixArea.x < 1) {
         pixArea.x = 1;
-        m_res.x = _dim.x;;
+        m_res.x = _dim.x;
     }
     if (pixArea.y < 1) {
         pixArea.y = 1;
