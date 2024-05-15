@@ -5,13 +5,15 @@ Votre objectif est de créer un programme capable de générer une image à part
 
 Compilation et lancement du programme
 
-    Compilez le projet avec la commande :
 
-make
+Compilez le projet avec la commande :
 
-    Exécutez le programme en spécifiant le fichier de configuration (par exemple) :
+    make
 
-./raytracer [VOTRE_FICHIER]
+Exécutez le programme en spécifiant le fichier de configuration (par exemple) :
+
+    ./raytracer [VOTRE_FICHIER]
+
 Utilisation
 
 Après l'exécution, vous serez dans une fenêtre graphique avec le rendu de la scene chargé dans le fichier de configuration.
