@@ -33,6 +33,14 @@ namespace Primitive
                 height = std::any_cast<double>(geo["height"]);
                 cone.height = height;
             }
+            if (geo.find("luminosity") != geo.end())
+            {
+                setLuminosity(std::any_cast<double>(geo["luminosity"]));
+            }
+            if (geo.find("smoothness") != geo.end())
+            {
+                setSmoothness(std::any_cast<double>(geo["smoothness"]));
+            }
         }
         void setMaterial(Material::IMaterial *mat) final
         {
@@ -42,6 +50,10 @@ namespace Primitive
         void setLuminosity(double luminosity) final
         {
             cone.luminosity = luminosity;
+        }
+        void setSmoothness(double smoothness) final
+        {
+            cone.smoothness = smoothness;
         }
         Primitive::IPrimitive *getPrimitive() final
         {

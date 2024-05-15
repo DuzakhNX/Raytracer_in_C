@@ -27,7 +27,8 @@ bool Cylinder::collideWith(std::shared_ptr<Vector> vector, std::shared_ptr<Point
     double c = dist.x * dist.x + dist.z * dist.z - rayon * rayon;
     double discriminant = b * b - 4.0 * a * c;
 
-    if (discriminant < 0) {
+    if (discriminant < 0)
+    {
         return false;
     }
 
@@ -40,7 +41,8 @@ bool Cylinder::collideWith(std::shared_ptr<Vector> vector, std::shared_ptr<Point
     double minY = std::min(y1, y2);
     double maxY = std::max(y1, y2);
 
-    if (minY > height || maxY < 0) {
+    if (minY > height || maxY < 0)
+    {
         return false;
     }
 
@@ -52,7 +54,7 @@ bool Cylinder::collideWith(std::shared_ptr<Vector> vector, std::shared_ptr<Point
     return true;
 }
 
-Vector Cylinder::getNormal()
+Vector Cylinder::getNormal(Point3d hitpos)
 {
     return transform.normal;
 }

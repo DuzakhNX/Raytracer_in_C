@@ -39,6 +39,18 @@ namespace Primitive
             {
                 z = std::any_cast<double>(geo["z"]);
             }
+            if (geo.find("radius") != geo.end())
+            {
+                sphere.rayon = ray;
+            }
+            if (geo.find("luminosity") != geo.end())
+            {
+                setLuminosity(std::any_cast<double>(geo["luminosity"]));
+            }
+            if (geo.find("smoothness") != geo.end())
+            {
+                setSmoothness(std::any_cast<double>(geo["smoothness"]));
+            }
             sphere.transform.direction = Point3d(x + ray, y, z);
         }
         void setMaterial(Material::IMaterial *mat) final

@@ -24,7 +24,7 @@ namespace Primitive
         Cylinder(Vector, double, double);
         ~Cylinder() = default;
         bool collideWith(std::shared_ptr<Vector>, std::shared_ptr<Point3d> hitPos);
-        Vector getNormal();
+        Vector getNormal(Point3d);
         void setupRays(sf::Image &_viewport, sf::Vector2u _dim) override
         {
             return;
@@ -43,6 +43,13 @@ namespace Primitive
             {
                 return Material::Color(0);
             }
+        }
+        double getSmoothness() override
+        {
+            if (luminosity > 0) {
+                return 1.0;
+            }
+            return smoothness;
         }
         Material::Color getEffect(double dist) override
         {

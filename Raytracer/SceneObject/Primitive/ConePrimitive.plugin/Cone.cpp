@@ -67,7 +67,7 @@ bool Primitive::Cone::collideWith(std::shared_ptr<Vector> vector, std::shared_pt
     return false;
 }
 
-Vector Primitive::Cone::getNormal()
+Vector Primitive::Cone::getNormal(Point3d pos)
 {
     Point3d I = transform.position + Point3d{0, 0, height};
     Point3d A = transform.position + Point3d{rayon, 0, height};

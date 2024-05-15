@@ -33,6 +33,14 @@ namespace Primitive
                 height = std::any_cast<double>(geo["height"]);
                 cylinder.height = height;
             }
+            if (geo.find("luminosity") != geo.end())
+            {
+                setLuminosity(std::any_cast<double>(geo["luminosity"]));
+            }
+            if (geo.find("smoothness") != geo.end())
+            {
+                setSmoothness(std::any_cast<double>(geo["smoothness"]));
+            }
         }
         void setMaterial(Material::IMaterial *mat) final
         {
@@ -42,6 +50,10 @@ namespace Primitive
         void setLuminosity(double luminosity) final
         {
             cylinder.luminosity = luminosity;
+        }
+        void setSmoothness(double smoothness) final
+        {
+            cylinder.smoothness = smoothness;
         }
         Primitive::IPrimitive *getPrimitive() final
         {

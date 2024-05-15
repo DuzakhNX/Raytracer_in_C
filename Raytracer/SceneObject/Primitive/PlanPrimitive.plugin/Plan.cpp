@@ -72,7 +72,7 @@ bool Primitive::Plan::collideWith(std::shared_ptr<Vector> vector, std::shared_pt
     return false;
 }
 
-Vector Primitive::Plan::getNormal()
+Vector Primitive::Plan::getNormal(Point3d pos)
 {
     return transform.normal;
 }
