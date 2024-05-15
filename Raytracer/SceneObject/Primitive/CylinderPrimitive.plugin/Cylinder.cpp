@@ -59,5 +59,5 @@ Vector Cylinder::getNormal()
 
 extern "C" std::string get_SOType()
 {
-    return "Cylinder";
+    return "Primitive";
 }

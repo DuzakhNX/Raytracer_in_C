@@ -37,8 +37,9 @@ class ISceneObject {
         virtual void renderScene(std::map<std::string, std::shared_ptr<Raytracer::ISceneObject*>> m_hierarchy) = 0;
         // Primitives methods
         virtual bool collideWith(std::shared_ptr<Math::Vector>, std::shared_ptr<Math::Point3d>) = 0;
-        virtual Math::Vector getNormal() = 0;
+        virtual Math::Vector getNormal(Math::Point3d) = 0;
         virtual Material::Color getPointColor(Math::Point3d) = 0;
+        virtual double getSmoothness() = 0;
         // Light methods
         virtual Material::Color getEffect(double dist) = 0;
         virtual bool illuminates(std::shared_ptr<Math::Point3d>, std::pair<std::string, std::shared_ptr<Raytracer::ISceneObject*>>& _so,

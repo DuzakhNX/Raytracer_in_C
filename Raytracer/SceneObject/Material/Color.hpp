@@ -39,6 +39,19 @@ public:
         b = color.b / 255;
         a = color.a / 255;
     }
+    Material::Color normalize()
+    {
+        Math::Point3d _colorVect(r, g, b);
+        double _mag = _colorVect.length();
+        return {r / _mag, g / _mag, b / _mag, a};
+    }
+    Material::Color neutralmul()
+    {
+        return {(r == 0 ? 1 : r),
+                (g == 0 ? 1 : g),
+                (b == 0 ? 1 : b),
+                a};
+    }
     void denorm(sf::Color& color)
     {
         color.r = r * 255;
@@ -99,6 +112,11 @@ inline Material::Color operator*(const double &a, const Material::Color &b)
 inline Material::Color operator*(const Material::Color &a, const Material::Color &b)
 {
     return Material::Color(b.r * a.r, b.g * a.g, b.b * a.b, b.a * a.a);
+}
+
+inline Material::Color operator+(const Material::Color &a, const Material::Color &b)
+{
+    return Material::Color(b.r + a.r, b.g + a.g, b.b + a.b, b.a + a.a);
 }
 
 #endif

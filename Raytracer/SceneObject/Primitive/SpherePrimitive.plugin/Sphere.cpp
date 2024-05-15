@@ -37,9 +37,11 @@ bool Sphere::collideWith(std::shared_ptr<Vector> vector, std::shared_ptr<Point3d
     return true;
 }
 
-Vector Sphere::getNormal()
+Vector Sphere::getNormal(Math::Point3d hitPoint)
 {
-    return transform.normal;
+    Math::Point3d normal(hitPoint - transform.position);
+    normal = normal.normalize();
+    return Math::Vector(transform.position, normal);
 }
 
 extern "C" std::string get_SOType()

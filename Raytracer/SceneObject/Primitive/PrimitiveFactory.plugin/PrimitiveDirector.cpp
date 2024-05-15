@@ -23,6 +23,7 @@ void Primitive::PrimitiveDirector::buildPrimitive(Parser::IParser *parser)
     (*m_builder.get())->setPosition(parser->getPosition("position"));
     (*m_builder.get())->setLuminosity(parser->getDouble("luminosity"));
     (*m_builder.get())->setMaterial(parser->getMaterial("material"));
+    (*m_builder.get())->setSmoothness(parser->getDouble("smoothness"));
     std::cout << "Building Primitive: DONE" << std::endl;
 }
 

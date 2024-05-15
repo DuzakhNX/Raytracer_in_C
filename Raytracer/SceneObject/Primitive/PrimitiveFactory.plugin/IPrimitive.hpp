@@ -21,6 +21,7 @@ class IPrimitive : public Raytracer::ISceneObject {
         Material::IMaterial *material;
         Material::IMaterial *emittedColor;
         double luminosity = 0;
+        double smoothness = 0;
 
     protected:
     private:

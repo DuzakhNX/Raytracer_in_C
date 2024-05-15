@@ -80,5 +80,5 @@ Vector Primitive::Cone::getNormal()
 
 extern "C" std::string get_SOType()
 {
-    return "Cone";
+    return "Primitive";
 }

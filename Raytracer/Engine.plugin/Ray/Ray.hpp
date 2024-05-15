@@ -24,7 +24,7 @@ class Ray {
         Material::Color color;
         std::vector<Pixel> pixel;
         sf::Image* m_viewport;
-        int max_photons = 2;
+        int max_photons = 1;
         void update(std::map<std::string, std::shared_ptr<Raytracer::ISceneObject*>> sceneObjects);
         void updateRayPixels();
         void setAngle(sf::IntRect cam_rect, double focalDist, double _fov);

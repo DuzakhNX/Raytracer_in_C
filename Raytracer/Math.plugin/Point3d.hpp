@@ -86,6 +86,11 @@ public:
     {
         return x * x + y * y + z * z;
     }
+    Math::Point3d normalize()
+    {
+        double _mag = length();
+        return {x / _mag, y / _mag, x / _mag};
+    }
     static const Point3d forward;
     static const Point3d backward;
     static const Point3d right;

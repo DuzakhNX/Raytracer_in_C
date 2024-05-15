@@ -11,6 +11,6 @@ extern "C"
 {
     Primitive::IPrimitiveBuilder *get_Builder()
     {
-        return new Primitive::SphereBuilder;;
+        return new Primitive::SphereBuilder;
     }
 }

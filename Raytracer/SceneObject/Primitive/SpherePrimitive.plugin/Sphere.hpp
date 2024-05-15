@@ -23,7 +23,7 @@ namespace Primitive
         Sphere(Vector, double);
         ~Sphere() = default;
         bool collideWith(std::shared_ptr<Vector>, std::shared_ptr<Point3d> hitPos);
-        Vector getNormal();
+        Vector getNormal(Math::Point3d hitPoint);
         void setupRays(sf::Image &_viewport, sf::Vector2u _dim) override
         {
             return ;
@@ -40,11 +40,17 @@ namespace Primitive
                 return Material::Color(0);
             }
         }
+        double getSmoothness() override
+        {
+            if (luminosity > 0) {
+                return 1.0;
+            }
+            return smoothness;
+        }
         Material::Color getEffect(double dist) override
         {
             Material::Color emitted_color = emissionColor();
-            std::cout << "getEffect: " << emitted_color << std::endl;
-            Material::Color emitted_light = ((rayon / dist) * luminosity) * emitted_color;
+            Material::Color emitted_light = luminosity * emitted_color;
             return emitted_light;
         }
         bool illuminates(std::shared_ptr<Math::Point3d> pho_o, std::pair<std::string, std::shared_ptr<Raytracer::ISceneObject*>>& _so,
@@ -65,7 +71,7 @@ namespace Primitive
             for (auto curSO : _SOs) {
                 so = (*curSO.second.get());
                 Math::Point3d photon_to_o_so((*_so.second)->transform.position - *pho_o);
-                if (dot(pho_to_light.direction, photon_to_o_so) < 0) {
+                if (dot(pho_to_light.direction, photon_to_o_so) <= 0) {
                     continue;
                 }
                 if (so->soType == "Primitive") {

@@ -23,6 +23,7 @@ class IPrimitiveBuilder {
         virtual void setLuminosity(double luminosity) = 0;
         virtual void setGeometry(std::map<std::string, std::any>) = 0;
         virtual void setMaterial(Material::IMaterial *) = 0;
+        virtual void setSmoothness(double smoothness) = 0;
         virtual Primitive::IPrimitive *getPrimitive() = 0;
 
     protected:

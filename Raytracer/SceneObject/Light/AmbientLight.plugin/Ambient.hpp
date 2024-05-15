@@ -32,11 +32,15 @@ namespace Light
             return ;
         }
         // Primitives methods
+        double getSmoothness() override
+        {
+            return 1.0;
+        }
         bool collideWith(std::shared_ptr<Math::Vector>, std::shared_ptr<Math::Point3d>) override
         {
             return false;
         }
-        Math::Vector getNormal() override
+        Math::Vector getNormal(Math::Point3d) override
         {
             return Math::Vector();
         }

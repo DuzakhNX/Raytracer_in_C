@@ -12,11 +12,8 @@
 #include <SFML/Graphics.hpp>
 #include <ISceneObject.hpp>
 #include <Color.hpp>
-#include <time.h>
-#include <chrono>
 #include <unistd.h>
-#include <random>
-
+#include <fstream>
 
 class Photon {
     public:
@@ -24,15 +21,11 @@ class Photon {
         {
             origin = _o;
             direction = _dir;
-            randseed = randValue(randseed);
-            std::cout << "uuid: " << randseed << std::endl;
         }
         ~Photon() {};
-        size_t randseed = 1;
         Math::Point3d origin;
         Math::Point3d direction;
         Material::Color color;
-        Material::Color objColor;
         int max_bounce = 3;
         double dist = INFINITY;
         Raytracer::ISceneObject *hitSO;
@@ -54,63 +47,8 @@ class Photon {
     private:
 };
 
-inline double Photon::randValue(size_t& _seed)
-{
-    std::random_device rd;
-    std::mt19937 gen(rd());
-    std::uniform_int_distribution<> dis(1, 100);
-    int random_number = dis(gen);
-    _seed = _seed * random_number;
-    return _seed / 4294967295.0 * sign(_seed);
-}
-
 inline int Photon::sign(double x) {
     return (x > 0) - (x < 0);
-}
-
-inline Math::Point3d Photon::randomHemisphereDiretion(Math::Vector normal)
-{
-    Math::Vector dir = randomDirection(this->randseed);
-    return sign(dot(normal.direction, dir.direction)) * dir.direction;
-}
-
-inline double Photon::randomValueNormalDistribution(size_t _seed)
-{
-    double theta = 2 * Math::pi * randValue(_seed);
-    double rho = std::sqrt(2 * std::log(randValue(_seed)));
-    return rho * std::cos(theta);
-}
-
-inline Math::Vector Photon::randomDirection(size_t _seed)
-{
-    Math::Point3d point(0);
-
-    point.x = randomValueNormalDistribution(_seed);
-    point.y = randomValueNormalDistribution(_seed);
-    point.z = randomValueNormalDistribution(_seed);
-    Math::Point3d _point(point - this->origin);
-    _point /= _point.length();
-    return Math::Vector(this->origin, _point);
-}
-
-
-inline Material::Color Photon::addAmbientLight(std::map<std::string, std::shared_ptr<Raytracer::ISceneObject*>> sceneObjects)
-{
-    Raytracer::ISceneObject *so = nullptr;
-    std::string so_name;
-    Material::Color incomingLight(objColor);
-    Material::Color rayColor(1);
-
-    for (auto curSO : sceneObjects) {
-        so = (*curSO.second.get());
-        so_name = curSO.first;
-        if (so->soType == "Light" && so_name.find("AmbientLight") != so_name.npos) {
-            Material::Color emittedLight(0);
-            emittedLight = so->emissionColor() * so->emissionStrength();
-            incomingLight += emittedLight * rayColor;
-        }
-    }
-    return incomingLight;
 }
 
 inline Math::Point3d Photon::collision(std::map<std::string, std::shared_ptr<Raytracer::ISceneObject*>> sceneObjects)
@@ -136,22 +74,61 @@ inline Math::Point3d Photon::collision(std::map<std::string, std::shared_ptr<Ray
     return *_hitPoint;
 }
 
+inline Material::Color Photon::addAmbientLight(std::map<std::string, std::shared_ptr<Raytracer::ISceneObject*>> sceneObjects)
+{
+    Raytracer::ISceneObject *so = nullptr;
+    std::string so_name;
+    Material::Color incomingLight(0);
+
+    for (auto curSO : sceneObjects) {
+        so = (*curSO.second.get());
+        so_name = curSO.first;
+        if (so->soType == "Light" && so_name.find("AmbientLight") != so_name.npos) {
+            Material::Color emittedLight(0);
+            emittedLight = so->emissionColor() * so->emissionStrength();
+            incomingLight += emittedLight;
+        }
+    }
+    return incomingLight;
+}
+
 inline Material::Color Photon::illumination(std::map<std::string, std::shared_ptr<Raytracer::ISceneObject*>> sceneObjects)
 {
     std::pair<std::string, std::shared_ptr<Raytracer::ISceneObject*>> _so;
-    Material::Color incomingLight(objColor);
+    Material::Color incomingLight(0);
     Material::Color rayColor(1);
+    int i = 0;
 
     for (auto it = sceneObjects.begin(); it != sceneObjects.end(); it++) {
         _so = *it;
-        if (_so.first.find("AmbientLight") != std::string::npos) {
+        if ((*_so.second)->soType != "Primitive") {
             continue;
         }
-        if ((*_so.second)->illuminates(std::shared_ptr<Math::Point3d>(new Math::Point3d(origin)), _so, sceneObjects)) {
-            std::cout << "Source " << _so.first << "illuminate photon" << std::endl;
+        printf("illuloop: %d\n", i++);
+        Math::Point3d pho_to_light((*_so.second)->transform.position - origin);
+        double light_effect = dot(pho_to_light.normalize(), hitSO->getNormal(hitPoint).direction);
+        if (light_effect >= 0 && hitSO->emissionStrength() <= 0) {
             Material::Color emittedLight(0);
-            emittedLight = (*_so.second)->getEffect(((*_so.second)->transform.position - origin).length());//(*_so.second)->emissionColor() * (*_so.second)->emissionStrength();
-            incomingLight += emittedLight;
+            printf("illuminated PR\n");
+            std::cout << light_effect << " " << hitSO->getPointColor(0) << std::endl;
+            emittedLight = (*_so.second)->getEffect(((*_so.second)->transform.position - origin).normalize().length());
+            incomingLight += (emittedLight * hitSO->getSmoothness()) * light_effect;
+            incomingLight = incomingLight.normalize() * light_effect;
+            std::cout << incomingLight << std::endl;
+        }
+        if (light_effect < 0 && hitSO == *_so.second.get() && hitSO->emissionStrength() > 0) {
+            printf("illuminated LG\n");
+            light_effect = 1;
+            Material::Color emittedLight(0);
+            emittedLight = (*_so.second)->getEffect(((*_so.second)->transform.position - origin).normalize().length());
+            incomingLight += (emittedLight * hitSO->getSmoothness()).normalize() * light_effect;
+        }
+        if (light_effect < 0 && (*_so.second)->emissionStrength() <= 0) {
+            printf("Shadowed PR\n");
+            light_effect = 0;
+            Material::Color emittedLight(0);
+            emittedLight = (*_so.second)->getEffect(((*_so.second)->transform.position - origin).normalize().length());
+            incomingLight *= 0;
         }
     }
     return incomingLight;
@@ -159,7 +136,6 @@ inline Material::Color Photon::illumination(std::map<std::string, std::shared_pt
 
 inline void Photon::update(std::map<std::string, std::shared_ptr<Raytracer::ISceneObject*>> sceneObjects)
 {
-    Material::Color incomingLight(0);
     Material::Color rayColor(1);
 
     for (int i = 0; i < max_bounce; i++) {
@@ -167,22 +143,18 @@ inline void Photon::update(std::map<std::string, std::shared_ptr<Raytracer::ISce
         if (hitSO) {
             printf("Photon Collided:\n");
             origin = hitPoint;
-            direction = randomHemisphereDiretion(hitSO->getNormal());
-            std::cout << "new_dir: " << direction << std::endl;
             Material::Color emittedLight(0);
-            objColor = incomingLight;
             emittedLight = illumination(sceneObjects);
-            incomingLight += emittedLight * rayColor;
-            rayColor *= hitSO->getPointColor(hitPoint);
+            std::cout << "EM: " << emittedLight << std::endl;
+            rayColor *= emittedLight;
+            break;
         } else {
             printf("Photon in void:\n");
-            std::cout << "rayC: " << rayColor << std::endl;
-            incomingLight += addAmbientLight(sceneObjects) * rayColor;
+            rayColor *= addAmbientLight(sceneObjects);
             break;
         }
     }
-    color = incomingLight;
-    std::cout << "Photon update: " << color << std::endl;
+    color = rayColor;
 }
 
 #endif /* !PHOTON_H */

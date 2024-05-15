@@ -25,7 +25,7 @@ void Camera::DefCamera::setupRays(sf::Image &_viewport, sf::Vector2u _dim)
     dirVect = {1,0,0};
     if (pixArea.x < 1) {
         pixArea.x = 1;
-        m_res.x = _dim.x;
+        m_res.x = _dim.x;;
     }
     if (pixArea.y < 1) {
         pixArea.y = 1;
@@ -58,9 +58,10 @@ void Camera::DefCamera::renderScene
     size_t ray_nbr = ray.size();
 
     for (Ray curRay : ray) {
-        curRay.update(m_hierarchy);
+        curRay.update(m_hierarchy);;
         i++;
-        std::clog << "Rays Left: " << ray_nbr - i << '\r' << std::flush;
+        std::clog << std::setprecision(std::to_string(m_res.x * m_res.y).size())
+        << "Rays Left: " << ray_nbr - i << '\r' << std::flush;
     }
     std::cout << std::endl;
 }

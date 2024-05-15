@@ -50,6 +50,10 @@ namespace Primitive
         {
             sphere.luminosity = luminosity;
         }
+        void setSmoothness(double smoothness) final
+        {
+            sphere.smoothness = smoothness;
+        }
         Primitive::IPrimitive *getPrimitive() final
         {
             Primitive::Sphere *ptr = nullptr;
@@ -57,6 +61,7 @@ namespace Primitive
             ptr = new Sphere(sphere);
             return ptr;
         }
+
 
     protected:
     private:

@@ -27,9 +27,13 @@ class DefCamera : public Camera::ICamera {
         {
             return false;
         }
-        Math::Vector getNormal() override
+        Math::Vector getNormal(Math::Point3d) override
         {
             return Math::Vector(transform.position, transform.direction);
+        }
+        double getSmoothness() override
+        {
+            return 0;
         }
         Material::Color getEffect(double dist) override
         {
