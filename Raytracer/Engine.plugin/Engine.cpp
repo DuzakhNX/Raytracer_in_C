@@ -53,6 +53,7 @@ void Raytracer::Engine::run()
         camera->renderScene(m_hierarchy);
         outputRenderedScene("./screenshots/test.ppm");
     }
+    /*
     window.create(sf::VideoMode(viewport.getSize().x, viewport.getSize().y),
                   "Raytracer",
                   sf::Style::Close,
@@ -81,6 +82,7 @@ void Raytracer::Engine::run()
             window.display();
         }
     }
+    */
 }
 
 Raytracer::ISceneObject *Raytracer::Engine::findSO(std::string soType)

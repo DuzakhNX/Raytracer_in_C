@@ -174,4 +174,18 @@ inline bool operator>(const Math::Point3d &u, const Math::Point3d &v)
     return false;
 }
 
+inline bool operator==(const Math::Point3d &u, const Math::Point3d &v)
+{
+    return (u.x == v.x) &&
+           (u.y == v.y) &&
+           (u.z == v.z);
+}
+
+inline bool operator!=(const Math::Point3d &u, const Math::Point3d &v)
+{
+    return (u.x != v.x) ||
+           (u.y != v.y) ||
+           (u.z != v.z);
+}
+
 #endif /* !POINT3D_H */

@@ -41,10 +41,10 @@ void Camera::DefCamera::setupRays(sf::Image &_viewport, sf::Vector2u _dim)
                                     (int)m_res.x,
                                     (int)m_res.y};
             new_ray.setAngle(cam_rect,
-                            (transform.position - Math::Point3d::backward).length(),
+                            (transform.position - (Math::Point3d::backward + transform.position)).length(),
                              m_fov);
             new_ray.setPixels(pixArea, w, h);
-            new_ray.setPixelsColor(&(_viewport));
+            new_ray.setPixelsColor(&(_viewport));;
             new_ray.m_viewport = &(_viewport);
             ray.push_back(new_ray);
         }

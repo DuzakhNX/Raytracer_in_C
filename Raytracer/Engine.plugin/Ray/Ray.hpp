@@ -66,7 +66,7 @@ inline void Ray::updateRayPixels()
 
     nbr_of_pixels = pixel.size();
     for (int i = 0; i < nbr_of_pixels; i++) {
-        sf::Color rayColor;
+        sf::Color rayColor(0);
         color.denorm(rayColor);
         pixel[i].color = rayColor;
     }
@@ -75,17 +75,17 @@ inline void Ray::updateRayPixels()
 inline void Ray::setAngle(sf::IntRect cam_rect, double focalDist, double _fov)
 {
     auto theta = _fov * (Math::pi / 180);
-    auto h = tan(theta/2);
+    auto h = tan(theta / 2);
     auto viewport_height = 2 * h * focalDist;
-    auto viewport_width = viewport_height * (double(cam_rect.width)/cam_rect.height);
-    Vector3d w = unit_vector((origin - Math::Point3d::backward));
-    Vector3d u = unit_vector(cross(Math::Point3d::up, w));
-    Vector3d v = cross(w, u);
+    auto viewport_width = viewport_height * (double(cam_rect.width) / cam_rect.height);
+    Vector3d w = unit_vector((origin - Math::Point3d::forward));
+    Vector3d u = unit_vector(cross(Math::Point3d::up, -1 * w));
+    Vector3d v = cross(-1 * w, u);
     Math::Point3d viewport_u = viewport_width * u;
     Math::Point3d viewport_v = viewport_height * (-1 * v);
     Math::Point3d pixel_delta_u = viewport_u / (cam_rect.width);
     Math::Point3d pixel_delta_v = viewport_v / (cam_rect.height);
-    Math::Point3d viewport_upper_left = origin - Math::Point3d(0, 0, 1.0) - (viewport_u / 2) - (viewport_v / 2); 
+    Math::Point3d viewport_upper_left = origin - Math::Point3d(0, 0, -1.0) - (viewport_u / 2) - (viewport_v / 2); 
     Math::Point3d pixel00_loc = viewport_upper_left + (0.5 * (pixel_delta_u + pixel_delta_v)) ;
 
     screenPos = pixel00_loc + (cam_rect.left * pixel_delta_u) + (cam_rect.top * pixel_delta_v);

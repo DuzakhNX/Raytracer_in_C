@@ -51,7 +51,7 @@ namespace Primitive
         {
             Material::Color emitted_color = emissionColor();
             Material::Color emitted_light = luminosity * emitted_color;
-            return emitted_light;
+            return emitted_light * (1.0 / dist);
         }
         bool illuminates(std::shared_ptr<Math::Point3d> pho_o, std::pair<std::string, std::shared_ptr<Raytracer::ISceneObject*>>& _so,
                                  std::map<std::string, std::shared_ptr<Raytracer::ISceneObject*>>& _SOs) override

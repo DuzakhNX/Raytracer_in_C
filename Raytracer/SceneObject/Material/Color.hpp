@@ -52,6 +52,13 @@ public:
                 (b == 0 ? 1 : b),
                 a};
     }
+    Material::Color min(double min)
+    {
+        this->r = std::min(this->r, min);
+        this->g = std::min(this->g, min);
+        this->b = std::min(this->b, min);
+        return *this;
+    }
     void denorm(sf::Color& color)
     {
         color.r = r * 255;
@@ -121,6 +128,12 @@ inline Material::Color operator*(const Material::Color &a, const Material::Color
 {
     return Material::Color(b.r * a.r, b.g * a.g, b.b * a.b, b.a * a.a);
 }
+
+inline Material::Color operator/(const Material::Color &a, const double &val)
+{
+    return Material::Color(a * (1 / val));
+}
+
 
 inline Material::Color operator+(const Material::Color &a, const Material::Color &b)
 {
